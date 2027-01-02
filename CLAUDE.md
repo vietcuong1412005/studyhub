@@ -1,6 +1,6 @@
 # CLAUDE.md — Unified Study Hub (DSA Exam Prep + ML Milk Research + IELTS + Q&A + Piano + Guitar)
 
-Cổng web ôn thi & tự học thống nhất gồm **6 phần tích hợp chung 1 giao diện**, chạy hoàn toàn phía client (không cần backend, lưu toàn bộ tiến độ bằng `localStorage`):
+Cổng web ôn thi & tự học thống nhất gồm **6 phần tích hợp chung 1 giao diện**, chạy phía client, lưu tiến độ bằng `localStorage`, đăng nhập Google thì đồng bộ giữa các máy qua Firebase:
 
 1. **DSA Exam Prep** (`src/`): Ôn thi Cấu trúc dữ liệu & Giải thuật (3 tab: Lý thuyết, Luyện đề môn IT3011E gồm trắc nghiệm, lập trình và thi thử, Mô phỏng BST & Graph BFS/DFS).
 2. **ML Milk Research** (`public/ml-study/index.html`, tích hợp từ repo `vietcuong1412005/eng-ai-ml-study`): Tự học Machine Learning & tái lập bài báo cảm biến điện hóa (Lộ trình & Checklist, Quiz song ngữ 20 câu, Tự đánh giá Rubric & Radar Chart, Nhật ký lỗi sai, Xuất/Nhập JSON).
@@ -38,6 +38,11 @@ Cổng web ôn thi & tự học thống nhất gồm **6 phần tích hợp chun
    - ML Milk Research: `ml_milk_research_study_hub_v1`.
    - Piano: mọi khóa bắt đầu bằng `piano_` (`piano/lib/storage.ts`). Chế độ sáng/tối dùng chung `dsa-prep-theme`.
    - Guitar: mọi khóa bắt đầu bằng `guitar_` (`guitar/lib/storage.ts`), xuất và nhập JSON ở trang Cài đặt Guitar.
+5. **Đồng bộ giữa các máy** (`src/sync/`, đăng nhập Google ở Cài đặt của Hub, chạy trên cả Hub, Piano và Guitar): web vẫn chạy hoàn toàn bằng `localStorage`, khi đã đăng nhập thì chép thêm lên Firestore của dự án Firebase `website-24186` tại `users/{uid}/data/{khóa}`.
+   - Thêm khóa `localStorage` mới cho tiến độ học thì thêm vào `SYNC_KEYS` ở `src/sync/keys.ts`; cài đặt riêng của từng máy (sáng/tối, âm lượng, độ trễ) thì không.
+   - `merge.ts` gộp ba bên (bản đồng bộ gần nhất, máy này, trên mạng); danh sách đối tượng cần có `id`, số đếm cộng dồn khai báo ở `COUNTERS`. `engine.ts` chỉ được tải khi cần vì Firebase nặng. Khóa `study-hub-sync-on` và `study-hub-sync-<uid>` do phần này tự quản lý.
+   - Đọc `localStorage` vào state thì phải nghe sự kiện `storage` (như `useLocalStorage`, `createStore`) để hiện bài từ máy khác mà không ghi đè ngược lại.
+   - `firestore.rules` là bản sao của Rules đang chạy; sửa thì phải dán lên Firebase Console. Thử trên máy: bật Firebase emulator rồi build với `VITE_SYNC_EMULATOR=1`.
 
 ## Cấu trúc mã nguồn chính
 - `src/App.tsx` & `src/components/layout/Header.tsx`: Thanh trên cùng; thanh bên (`Sidebar.tsx`, dùng chung với trang Piano và Guitar) có nút đóng, lùi, tới, danh sách môn và 5 bài mở gần đây; màn hình từ 1280px thì gắn cố định bên trái và đóng mở được, hẹp hơn thì là ngăn kéo mở bằng nút ba gạch; nút đồng hồ mở trang Thời gian học (`StudyTimePage.tsx`, đếm ở `src/hooks/useStudyTimer.ts`) và nút răng cưa mở trang Cài đặt (`SettingsPage.tsx`, có chế độ tối). Khi mở hai trang này, môn học bên dưới chỉ bị ẩn để không mất bài đang làm dở.
