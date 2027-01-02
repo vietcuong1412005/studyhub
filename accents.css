@@ -1,0 +1,59 @@
+/* Năm tông màu chủ đạo, dùng chung cho Study Hub, ML Research, Piano và Guitar.
+   brand: nền nút chính, on: chữ trên nền đó, line: chữ và nét mảnh, soft: nền khung.
+   tint, tint-ink: nền nhạt và chữ của mục đang chọn.
+   key, mid: màu trên phím đàn và hình vẽ, giống nhau ở nền sáng và tối, chữ bên trên luôn đen. */
+:root,
+[data-accent='moss'] {
+  --brand: #3f7560; --brand-on: #fff; --brand-hover: #33614f; --brand-line: #33614f; --brand-ink: #000; --brand-soft: #edf5f1;
+  --brand-tint: #deece5; --brand-tint-ink: #25503f; --brand-key: #b3d3c5; --brand-mid: #7db39c;
+}
+[data-accent='teal'] {
+  --brand: #2a7478; --brand-on: #fff; --brand-hover: #205f63; --brand-line: #205f63; --brand-ink: #000; --brand-soft: #eaf4f5;
+  --brand-tint: #d8ebec; --brand-tint-ink: #184f53; --brand-key: #abd5d7; --brand-mid: #6db3b7;
+}
+[data-accent='smoke'] {
+  --brand: #4a7396; --brand-on: #fff; --brand-hover: #3c6080; --brand-line: #3c6080; --brand-ink: #000; --brand-soft: #edf3f7;
+  --brand-tint: #dfeaf2; --brand-tint-ink: #2c4d69; --brand-key: #b9d0e1; --brand-mid: #86abc7;
+}
+[data-accent='blue'] {
+  --brand: #3b6fd4; --brand-on: #fff; --brand-hover: #2f5db8; --brand-line: #2f5db8; --brand-ink: #000; --brand-soft: #edf3fd;
+  --brand-tint: #e3ecfb; --brand-tint-ink: #234a99; --brand-key: #b5cdf5; --brand-mid: #7ba3ea;
+}
+[data-accent='navy'] {
+  --brand: #34507f; --brand-on: #fff; --brand-hover: #28406a; --brand-line: #28406a; --brand-ink: #000; --brand-soft: #edf0f6;
+  --brand-tint: #e0e6f1; --brand-tint-ink: #233a63; --brand-key: #b6c5e0; --brand-mid: #8ba3cf;
+}
+
+/* Nền tối: màu sáng hơn, nút có chữ đen */
+.dark,
+[data-theme='dark'],
+.dark[data-accent='moss'],
+.dark [data-accent='moss'],
+[data-theme='dark'][data-accent='moss'] {
+  --brand: #8cc5ad; --brand-on: #000; --brand-hover: #aedbc8; --brand-line: #8cc5ad; --brand-ink: #8cc5ad; --brand-soft: #14241d;
+  --brand-tint: #1f3a2f; --brand-tint-ink: #b5dfce;
+}
+.dark[data-accent='teal'],
+.dark [data-accent='teal'],
+[data-theme='dark'][data-accent='teal'] {
+  --brand: #7cc4c8; --brand-on: #000; --brand-hover: #a3d9dc; --brand-line: #7cc4c8; --brand-ink: #7cc4c8; --brand-soft: #112526;
+  --brand-tint: #193a3c; --brand-tint-ink: #aadde0;
+}
+.dark[data-accent='smoke'],
+.dark [data-accent='smoke'],
+[data-theme='dark'][data-accent='smoke'] {
+  --brand: #93b9d6; --brand-on: #000; --brand-hover: #b3cfe4; --brand-line: #93b9d6; --brand-ink: #93b9d6; --brand-soft: #15212b;
+  --brand-tint: #203445; --brand-tint-ink: #bcd6e9;
+}
+.dark[data-accent='blue'],
+.dark [data-accent='blue'],
+[data-theme='dark'][data-accent='blue'] {
+  --brand: #86aef2; --brand-on: #000; --brand-hover: #aac6f7; --brand-line: #86aef2; --brand-ink: #86aef2; --brand-soft: #141f35;
+  --brand-tint: #1d3057; --brand-tint-ink: #b6cff9;
+}
+.dark[data-accent='navy'],
+.dark [data-accent='navy'],
+[data-theme='dark'][data-accent='navy'] {
+  --brand: #9db3dc; --brand-on: #000; --brand-hover: #bccae8; --brand-line: #9db3dc; --brand-ink: #9db3dc; --brand-soft: #171e2d;
+  --brand-tint: #25314b; --brand-tint-ink: #c2d0ec;
+}

@@ -1,0 +1,2931 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ML Milk Research — Tự Học &amp; Đánh Giá Năng Lực Machine Learning</title>
+  <!-- Favicon nhúng: cùng hình với logo sidebar, đen trắng để hợp mọi màu chủ đạo -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='10' fill='%23fff'/%3E%3Cpath transform='translate(2.4 10.15) scale(.155)' fill='none' stroke='%23000' stroke-width='17' stroke-linejoin='round' d='M14 84 C50 82 84 80 108 70 C128 61 134 22 150 22 C166 22 166 50 182 50 C200 50 214 36 226 22 C224 50 214 66 192 70 C160 76 136 78 122 88 C108 98 104 118 90 118 C74 118 72 100 54 96 C38 93 22 92 14 84 Z'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../accents.css" />
+  <script src="../accent.js"></script>
+  <style>
+/* === CSS VARIABLES & STYLES === */
+:root {
+  color-scheme: light;
+
+  /* Nền & bề mặt — trắng sữa ngả lạnh, dịu mắt khi đọc lâu */
+  --bg-page: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f6f6f6;
+  --bg-hover: #e9e9e9;
+
+  /* Chữ — mực navy thay cho đen tuyền */
+  --text-primary: #000000;
+  --text-secondary: #3b3b3b;
+  --text-muted: #5c5c5c;
+  --text-inverse: #ffffff;
+
+  /* Điểm nhấn: ngọc (chính) & navy (phụ) */
+  --accent-primary: var(--brand-line);
+  --accent-primary-soft: var(--brand-soft);
+  --accent-secondary: #000000;
+  --accent-secondary-soft: #efefef;
+  --on-accent: var(--brand-on);
+
+  /* Trạng thái */
+  --color-success: var(--brand-line);
+  --color-success-soft: var(--brand-soft);
+  --color-warning: #3b3b3b;
+  --color-warning-soft: #efefef;
+  --color-danger: #b3303a;
+  --color-danger-soft: #fae5e5;
+  --color-purple: #000000;
+  --color-purple-soft: var(--brand-soft);
+
+  /* Thanh điều hướng navy */
+  --nav-bg: #ffffff;
+  --nav-hover: #efefef;
+  --nav-active: var(--brand-tint);
+  --nav-border: #dedede;
+  --nav-text: #3b3b3b;
+  --nav-text-strong: #000000;
+  --nav-accent: var(--brand-line);
+
+  /* Đường viền, bóng, bo góc */
+  --border-color: #dedede;
+  --border-strong: #a3a3a3;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.16);
+  --focus-ring: 0 0 0 3px var(--accent-primary-soft);
+  --radius-xs: 5px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+
+  /* Bố cục & kiểu chữ */
+  --sidebar-w: 288px;
+  --tabbar-h: 64px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --accent-fill: var(--brand);
+  --accent-fill-hover: var(--brand-hover);
+  --on-secondary: #ffffff;
+  --nav-on-active: var(--brand-tint-ink);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-page: #000000;
+  --bg-surface: #000000;
+  --bg-subtle: #161616;
+  --bg-hover: #242424;
+
+  --text-primary: #ffffff;
+  --text-secondary: #d0d0d0;
+  --text-muted: #a3a3a3;
+  --text-inverse: #000000;
+
+  --accent-primary: var(--brand-line);
+  --accent-primary-soft: var(--brand-soft);
+  --accent-secondary: #ffffff;
+  --accent-secondary-soft: #242424;
+  --on-accent: var(--brand-on);
+
+  --color-success: var(--brand-line);
+  --color-success-soft: var(--brand-soft);
+  --color-warning: #d0d0d0;
+  --color-warning-soft: #242424;
+  --color-danger: #f3969b;
+  --color-danger-soft: #472a34;
+  --color-purple: #ffffff;
+  --color-purple-soft: var(--brand-soft);
+
+  --nav-bg: #000000;
+  --nav-hover: #1c1c1c;
+  --nav-active: var(--brand-tint);
+  --nav-border: #242424;
+
+  --border-color: #2e2e2e;
+  --border-strong: #5c5c5c;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --accent-fill: var(--brand);
+  --accent-fill-hover: var(--brand-hover);
+  --on-secondary: #000000;
+  --nav-on-active: var(--brand-tint-ink);
+  --nav-text: #d0d0d0;
+  --nav-text-strong: #ffffff;
+  --nav-accent: var(--brand-line);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-wrap: break-word;
+}
+
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; }
+h1, h2, h3 { line-height: 1.3; text-wrap: balance; }
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Khung ứng dụng (mobile trước, sidebar từ 1024px) ---------- */
+.app-main {
+  padding: 20px 16px calc(var(--tabbar-h) + 32px + env(safe-area-inset-bottom));
+}
+
+.app-content {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.sidebar {
+  background: var(--nav-bg);
+  color: var(--nav-text);
+  padding: 14px 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: var(--nav-active);
+  color: var(--nav-on-active);
+  display: grid;
+  place-items: center;
+}
+
+.brand-mark svg {
+  width: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 13;
+  stroke-linejoin: round;
+}
+
+.brand h1 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--nav-text-strong);
+}
+
+.brand p {
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+/* Nút cài đặt: giấu trạng thái lưu, Xuất/Nhập và Sáng/Tối */
+.brand-text { flex: 1; min-width: 0; }
+.settings { position: relative; flex-shrink: 0; }
+
+.settings-btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--nav-text);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.settings-btn:hover, .settings-btn[aria-expanded="true"] { background: var(--nav-hover); color: var(--nav-text-strong); }
+
+.settings-menu {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 240px;
+  display: grid;
+  gap: 2px;
+  padding: 8px;
+  background: var(--nav-hover);
+  border: 1px solid var(--nav-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+.settings-menu[hidden] { display: none; }
+
+.save-badge {
+  padding: 6px 10px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.save-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background: var(--nav-accent);
+}
+
+/* Điều hướng 4 tab */
+.tabs-nav {
+  position: fixed;
+  z-index: 50;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  background: var(--nav-bg);
+  border-top: 1px solid var(--nav-border);
+}
+
+.tab-btn {
+  position: relative;
+  min-width: 0;
+  min-height: calc(var(--tabbar-h) - 12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--nav-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.tab-btn:hover { background: var(--nav-hover); color: var(--nav-text-strong); }
+.tab-btn.active { background: var(--nav-active); color: var(--nav-on-active); }
+.tab-btn.active .icon, .tab-btn.active .tab-pill { color: var(--nav-on-active); }
+.sidebar :focus-visible { outline-color: var(--nav-accent); }
+.tab-long { display: none; }
+
+.tab-pill {
+  position: absolute;
+  top: 3px;
+  left: calc(50% + 13px);
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--nav-accent);
+}
+
+/* ---------- Nút ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover:not(:disabled) { background: var(--bg-subtle); border-color: var(--border-strong); }
+.btn:disabled { opacity: 0.45; }
+
+.btn-primary { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent); }
+.btn-primary:hover:not(:disabled) { background: var(--accent-fill-hover); border-color: var(--accent-fill-hover); }
+
+.btn-danger { color: var(--color-danger); }
+.btn-danger:hover:not(:disabled) { background: var(--color-danger-soft); border-color: var(--color-danger); }
+
+.btn-sm { min-height: 40px; padding: 6px 12px; font-size: 0.86rem; }
+
+.btn-nav {
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 8px 10px;
+  background: transparent;
+  border-color: transparent;
+  color: var(--nav-text);
+}
+.btn-nav:hover:not(:disabled) { background: var(--nav-hover); border-color: transparent; color: var(--nav-text-strong); }
+
+/* ---------- Dải chỉ số tổng quan ---------- */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+
+.kpi-card { background: var(--bg-surface); padding: 12px 16px; }
+.kpi-label { font-size: 0.82rem; color: var(--text-muted); }
+.kpi-value { font-size: 1.3rem; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.kpi-sub { font-size: 0.82rem; line-height: 1.4; color: var(--text-secondary); }
+
+/* ---------- Tab, thẻ, tiêu đề ---------- */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: panelIn 0.24s ease-out; }
+
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px 24px;
+  margin-bottom: 18px;
+}
+
+.section-head > div:first-child { flex: 1 1 280px; }
+.section-head h2 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.01em; }
+.section-head p { max-width: 68ch; margin-top: 4px; font-size: 0.95rem; color: var(--text-secondary); }
+.card .section-head h2 { font-size: 1.12rem; letter-spacing: 0; }
+.card .section-head p { font-size: 0.9rem; }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn-row.end { justify-content: flex-end; }
+
+/* ---------- Thanh tiến độ ---------- */
+.progress-track {
+  width: 100%;
+  height: 12px;
+  background: var(--bg-hover);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.progress-track.slim { height: 6px; }
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent-fill);
+  border-radius: var(--radius-full);
+  transition: width 0.45s ease-out;
+}
+
+/* ---------- Tab 1: Lộ trình ---------- */
+.overview { display: grid; gap: 16px; align-items: center; }
+.overview-label { font-size: 0.92rem; color: var(--text-secondary); }
+
+.roadmap-pct {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--accent-primary);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 10px;
+}
+
+/* Vòng quét CV: đường ngọc được "quét" dần theo % hoàn thành */
+.cv-figure { max-width: 320px; width: 100%; margin: 0 auto; }
+.cv-figure svg { display: block; width: 100%; height: auto; }
+.cv-axis { stroke: var(--border-strong); stroke-width: 1; }
+.cv-tick { fill: var(--text-muted); font-size: 11px; }
+.cv-base, .cv-trace { fill: none; stroke-width: 3; stroke-linejoin: round; }
+.cv-base { stroke: var(--border-color); }
+.cv-trace {
+  stroke: var(--accent-primary);
+  stroke-dasharray: 0 100;
+  transition: stroke-dasharray 0.6s ease-out;
+}
+
+.milestone-stepper {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.stepper-node {
+  text-align: left;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-primary);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.stepper-node:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
+.stepper-node.done { background: var(--color-success-soft); border-color: var(--color-success); }
+.stepper-node-title { display: block; font-size: 0.88rem; font-weight: 600; line-height: 1.4; }
+.stepper-node-meta { display: block; font-size: 0.82rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+
+.milestones-grid { display: grid; gap: 20px; }
+
+.milestone-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: 16px;
+}
+
+.milestone-header {
+  padding: 18px 16px 14px;
+  border-bottom: 1px solid var(--border-color);
+  display: grid;
+  gap: 14px;
+}
+
+.milestone-header h3 { font-size: 1.1rem; font-weight: 700; }
+.milestone-sub { max-width: 68ch; margin-top: 6px; font-size: 1rem; color: var(--text-secondary); }
+.link-btn {
+  margin: 4px 0 0 -8px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--accent-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.link-btn:hover { background: var(--accent-primary-soft); }
+.milestone-progress-label { font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+
+.checklist { list-style: none; padding: 6px; }
+.checklist li + li { border-top: 1px solid var(--border-color); }
+
+.check-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  transition: background 0.12s ease;
+}
+.check-item:hover { background: var(--bg-subtle); }
+
+.check-label { display: flex; gap: 12px; padding: 13px 0 13px 10px; cursor: pointer; }
+
+.check-label input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+}
+
+.check-title { min-width: 0; font-size: 1rem; font-weight: 600; line-height: 1.5; }
+.check-item.completed .check-title { color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--border-strong); }
+.check-item > .tag { display: none; }
+
+/* Giải thích ẩn mặc định, mở bằng mũi tên */
+.check-toggle {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+}
+.check-toggle:hover { background: var(--bg-hover); color: var(--text-primary); }
+.check-toggle .icon { transition: transform 0.18s ease; }
+.check-toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
+.check-detail { grid-column: 1 / -1; max-width: 72ch; padding: 0 14px 16px 42px; font-size: 1rem; line-height: 1.65; color: var(--text-secondary); }
+
+/* Nhãn phân loại */
+.tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+}
+.tag-lg { font-size: 0.92rem; padding: 4px 10px; }
+.tag-plain { background: var(--bg-subtle); color: var(--text-secondary); }
+.tag-teal { background: var(--accent-primary-soft); color: var(--accent-primary); }
+.tag-blue { background: var(--accent-secondary-soft); color: var(--accent-secondary); }
+.tag-amber { background: var(--color-warning-soft); color: var(--color-warning); }
+.tag-purple { background: var(--color-purple-soft); color: var(--color-purple); }
+.tag-red { background: var(--color-danger-soft); color: var(--color-danger); }
+.tag-green { background: var(--color-success-soft); color: var(--color-success); }
+
+/* ---------- Tab 2: Quiz ---------- */
+.quiz-toolbar, .error-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.quiz-score { font-size: 0.9rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.pill-btn {
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.pill-btn:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
+.pill-btn.active { background: var(--accent-secondary); border-color: var(--accent-secondary); color: var(--on-secondary); }
+
+.quiz-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.q-dot {
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.q-dot:hover { border-color: var(--accent-secondary); }
+.q-dot.correct { background: var(--color-success-soft); border-color: var(--color-success); color: var(--color-success); }
+.q-dot.wrong { background: var(--color-danger-soft); border-color: var(--color-danger); color: var(--color-danger); }
+.q-dot.current { box-shadow: 0 0 0 2px var(--bg-page), 0 0 0 4px var(--accent-secondary); }
+
+#quizStage { scroll-margin-top: 16px; }
+
+.quiz-question-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.q-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.q-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.q-position { font-size: 0.84rem; color: var(--text-muted); }
+
+.q-title-vi { max-width: 68ch; font-size: 1.2rem; font-weight: 700; line-height: 1.45; }
+.q-title-en { max-width: 72ch; margin: 6px 0 20px; font-size: 0.96rem; color: var(--text-secondary); }
+
+/* Thẻ thuật ngữ: bấm từ nào mới hiện giải thích từ đó */
+.q-terms { margin-bottom: 20px; }
+.q-terms-label { margin-bottom: 8px; font-size: 0.92rem; font-weight: 600; color: var(--text-secondary); }
+
+.term-btn {
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  transition: border-color 0.15s ease;
+}
+.term-btn:hover { border-color: var(--accent-primary); }
+.term-btn[aria-expanded="true"] { background: var(--accent-fill); color: var(--on-accent); }
+
+.term-panel { margin-top: 10px; padding: 16px; border-radius: var(--radius-md); background: var(--bg-subtle); line-height: 1.65; }
+.term-panel p { max-width: 68ch; }
+.term-panel p + p { margin-top: 8px; }
+.term-name { font-weight: 700; }
+
+/* Hình minh họa thuật ngữ */
+.term-art {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  margin: 14px auto 0;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+}
+.art-fa { fill: var(--accent-primary); }
+.art-fb { fill: var(--accent-secondary); }
+.art-fm { fill: var(--border-strong); }
+.art-fr { fill: var(--color-danger); }
+.art-fs { fill: var(--bg-hover); }
+.art-sq { fill: var(--color-danger-soft); stroke: var(--color-danger); stroke-width: 1; }
+.art-la, .art-lb, .art-lm, .art-lr, .art-lt, .art-ld, .art-ldr, .art-box {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.art-la { stroke: var(--accent-primary); }
+.art-lt { stroke: var(--accent-primary); stroke-width: 7; }
+.art-lb { stroke: var(--accent-secondary); }
+.art-lm, .art-box { stroke: var(--border-strong); stroke-width: 1.5; }
+.art-box { fill: var(--bg-hover); }
+.art-lr { stroke: var(--color-danger); }
+.art-ld { stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.art-ldr { stroke: var(--color-danger); stroke-width: 1.8; stroke-dasharray: 4 4; }
+.art-t { fill: var(--text-primary); font-size: 12px; }
+.art-on { fill: var(--text-inverse); font-size: 12px; font-weight: 700; }
+.art-big { fill: var(--text-primary); font-size: 20px; }
+
+.options-list { display: grid; gap: 10px; }
+
+.option-btn {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  text-align: left;
+  padding: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.option-btn:hover:not(:disabled) { background: var(--bg-subtle); border-color: var(--accent-primary); }
+.option-btn > div { min-width: 0; }
+
+.option-letter {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-xs);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.option-text-vi { font-size: 1rem; font-weight: 500; line-height: 1.5; }
+.option-text-en { margin-top: 2px; font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary); }
+.option-btn.is-correct { border-color: var(--color-success); background: var(--color-success-soft); }
+.option-btn.is-correct .option-letter { background: var(--accent-fill); color: var(--on-accent); }
+.option-btn.is-wrong { border-color: var(--color-danger); background: var(--color-danger-soft); }
+.option-btn.is-wrong .option-letter { background: var(--color-danger); color: var(--text-inverse); }
+
+.explanation-box {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+.explanation-head { font-weight: 700; margin-bottom: 6px; }
+.explanation-box.correct .explanation-head { color: var(--color-success); }
+.explanation-box.wrong .explanation-head { color: var(--color-danger); }
+.explanation-vi { max-width: 72ch; font-size: 1rem; line-height: 1.65; }
+.explanation-en { max-width: 76ch; margin-top: 10px; font-size: 0.92rem; color: var(--text-secondary); }
+.explanation-src { margin-top: 12px; font-size: 0.84rem; color: var(--text-muted); }
+
+.quiz-footer-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 20px; }
+
+.quiz-summary {
+  margin-top: 20px;
+  padding: 18px 16px;
+  border: 1px solid var(--accent-primary);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  scroll-margin: 16px 0 calc(var(--tabbar-h) + 16px);
+}
+.summary-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.summary-head h3 { font-size: 1.12rem; }
+.summary-verdict { margin: 8px 0 18px; font-size: 0.95rem; color: var(--text-secondary); }
+
+.summary-topic-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px 16px;
+  margin-top: 14px;
+  font-size: 0.92rem;
+}
+.summary-topic-name { font-weight: 600; }
+.summary-topic-score { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.summary-bar-wrap { grid-column: 1 / -1; grid-row: 2; }
+
+/* ---------- Tab 3: Rubric & Radar ---------- */
+.rubric-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+.rubric-layout .card { margin-bottom: 0; }
+
+.rubric-skill-item { padding: 20px 0; border-top: 1px solid var(--border-color); }
+.rubric-skill-item:first-child { padding-top: 0; border-top: 0; }
+.rubric-skill-item:last-child { padding-bottom: 0; }
+
+.skill-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+.skill-name { font-weight: 700; }
+.skill-en { font-size: 0.86rem; color: var(--text-muted); }
+.skill-score-badge {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.skill-slider { display: block; width: 100%; height: 32px; accent-color: var(--accent-primary); cursor: pointer; }
+.slider-ticks { display: grid; grid-template-columns: 1fr 1fr 1fr; font-size: 0.82rem; color: var(--text-muted); }
+.slider-ticks span:nth-child(2) { text-align: center; }
+.slider-ticks span:nth-child(3) { text-align: right; }
+.skill-desc { margin: 12px 0; font-size: 0.94rem; color: var(--text-secondary); }
+.skill-desc strong { color: var(--text-primary); }
+
+.radar-svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+.radar-ring { fill: var(--bg-surface); stroke: var(--border-color); stroke-width: 1; }
+.radar-ring.alt { fill: var(--bg-subtle); }
+.radar-axis { stroke: var(--border-strong); stroke-width: 1; }
+.radar-target { fill: none; stroke: var(--accent-secondary); stroke-width: 1.8; stroke-dasharray: 5 4; }
+.radar-area { fill: var(--accent-primary); fill-opacity: 0.24; stroke: var(--accent-primary); stroke-width: 2.5; stroke-linejoin: round; }
+.radar-dot { fill: var(--accent-primary); stroke: var(--bg-surface); stroke-width: 2; }
+.radar-level { fill: var(--text-muted); font-size: 11px; }
+.radar-label { fill: var(--text-primary); font-size: 14px; font-weight: 600; }
+.radar-score { fill: var(--accent-primary); font-size: 14px; font-weight: 700; }
+
+.radar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 20px;
+  margin-top: 12px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+.legend-swatch { display: inline-block; width: 20px; margin-right: 7px; vertical-align: 4px; border-top: 3px solid var(--accent-primary); }
+.legend-swatch.target { border-top: 2px dashed var(--accent-secondary); }
+
+.advice-box {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+.advice-box strong { color: var(--text-primary); }
+
+/* ---------- Tab 4: Nhật ký lỗi ---------- */
+.error-form-grid { display: grid; gap: 14px; margin-bottom: 14px; }
+.form-field { min-width: 0; }
+.form-field label { display: block; margin-bottom: 6px; font-size: 0.9rem; font-weight: 600; }
+.form-field + .btn-row { margin-top: 14px; }
+
+.input, .select, .textarea, .skill-note-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 1rem; /* ≥16px để iOS không tự phóng to khi nhập */
+}
+.textarea { display: block; min-height: 110px; resize: vertical; }
+::placeholder { color: var(--text-muted); opacity: 1; }
+
+.input:focus, .select:focus, .textarea:focus, .skill-note-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.error-list { display: grid; gap: 14px; }
+
+.error-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.error-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.error-card-head > div { min-width: 0; }
+.error-card-title { font-size: 1.04rem; font-weight: 700; line-height: 1.45; }
+.error-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px; font-size: 0.84rem; color: var(--text-muted); }
+.error-card-body { max-width: 76ch; font-size: 0.96rem; line-height: 1.65; color: var(--text-secondary); white-space: pre-line; }
+
+.empty-state {
+  padding: 36px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+
+/* ---------- Thông báo ---------- */
+.toast {
+  position: fixed;
+  z-index: 60;
+  left: 16px;
+  right: 16px;
+  bottom: calc(var(--tabbar-h) + 16px + env(safe-area-inset-bottom));
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--text-primary);
+  color: var(--text-inverse);
+  font-size: 0.92rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+.toast.show { opacity: 1; visibility: visible; transform: none; }
+
+/* ---------- Responsive ---------- */
+/* Trên màn hình nhỏ, dải tổng quan chỉ hiện ở tab Lộ trình để nội dung học lên ngay đầu trang */
+@media (max-width: 767px) {
+  body:not([data-tab="roadmap"]) .kpi-strip { display: none; }
+  body:not([data-tab="roadmap"]) .brand p { display: none; }
+  .quiz-footer-nav .btn { flex: 1; padding-inline: 10px; }
+}
+
+@media (min-width: 768px) {
+  .app-main { padding-inline: 28px; }
+  .sidebar { padding-inline: 28px; }
+  .kpi-strip { grid-template-columns: repeat(4, 1fr); }
+  .card, .quiz-question-card, .quiz-summary { padding: 24px; }
+  .overview { grid-template-columns: 1fr 280px; gap: 20px 36px; }
+  .milestone-stepper { grid-template-columns: repeat(4, 1fr); }
+  .milestone-header { grid-template-columns: 1fr 180px; gap: 28px; padding: 20px 24px 18px; }
+  .checklist { padding: 8px 14px; }
+  .check-item { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .check-item > .tag { display: inline-block; margin: 0 8px 0 16px; }
+  .quiz-nav-grid { grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 7px; }
+  .term-panel { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: center; }
+  .term-art { margin: 0; }
+  .summary-topic-row { grid-template-columns: 230px 1fr 90px; }
+  .summary-bar-wrap { grid-column: 2; grid-row: 1; }
+  .summary-topic-score { text-align: right; }
+  .error-form-grid { grid-template-columns: 1fr 1fr; }
+  .error-form-grid .form-field:first-child { grid-column: 1 / -1; }
+  .search-box { max-width: 300px; }
+  .error-card { padding: 20px 24px; }
+  .toast { left: auto; right: 24px; }
+}
+
+@media (min-width: 1024px) {
+  .app-shell { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); }
+  .app-main { padding: 32px 36px 72px; }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 24px 16px;
+  }
+  .brand { flex-wrap: wrap; justify-content: space-between; padding: 0 0 0 8px; }
+  .brand-text { order: 3; flex-basis: 100%; }
+  .brand p { margin-top: 6px; }
+
+  .tabs-nav { position: static; z-index: auto; display: grid; grid-template-columns: 1fr; padding: 0; border: 0; }
+  .tab-btn { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 46px; padding: 8px 12px; font-size: 0.94rem; text-align: left; }
+  .tab-short { display: none; }
+  .tab-long { display: inline; }
+  .tab-pill { position: static; margin-left: auto; font-size: 0.82rem; }
+
+  .quiz-summary { scroll-margin-bottom: 24px; }
+  .toast { bottom: 24px; }
+}
+
+@media (min-width: 1180px) {
+  .rubric-layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+  .radar-card { position: sticky; top: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+  </style>
+</head>
+<body>
+<!-- === HTML LAYOUT === -->
+<div class="app-shell">
+
+  <!-- Sidebar (desktop) / Đầu trang + thanh tab dưới đáy (mobile) -->
+  <header class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 240 140"><path d="M14 84 C50 82 84 80 108 70 C128 61 134 22 150 22 C166 22 166 50 182 50 C200 50 214 36 226 22 C224 50 214 66 192 70 C160 76 136 78 122 88 C108 98 104 118 90 118 C74 118 72 100 54 96 C38 93 22 92 14 84 Z" /></svg>
+      </div>
+      <div class="brand-text">
+        <h1>ML Milk Research</h1>
+        <p>Tự học Machine Learning và tái lập bài báo cảm biến điện hóa phát hiện kháng sinh trong sữa (ACS AMI 2023)</p>
+      </div>
+      <div class="settings" id="settings">
+        <button class="settings-btn" id="btnSettings" type="button" aria-expanded="false" aria-controls="settingsMenu" aria-label="Cài đặt và sao lưu" title="Cài đặt và sao lưu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9" /><circle cx="16" cy="7" r="3" /><circle cx="8" cy="17" r="3" /></svg>
+        </button>
+        <div class="settings-menu" id="settingsMenu" hidden>
+          <span class="save-badge" id="saveStatus" title="Tiến độ tự động lưu vào localStorage">
+            <span class="save-dot"></span> Đã lưu tự động
+          </span>
+          <button class="btn btn-nav" id="btnExport" type="button" title="Xuất dữ liệu tiến độ ra tệp .json">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 20h14" /></svg>Xuất dữ liệu (.json)
+          </button>
+          <button class="btn btn-nav" id="btnImport" type="button" title="Nhập dữ liệu tiến độ từ tệp .json">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 20h14" /></svg>Nhập dữ liệu (.json)
+          </button>
+          <input type="file" id="importFileInput" accept=".json,application/json" hidden />
+          <button class="btn btn-nav" id="btnTheme" type="button" title="Chuyển chế độ Sáng / Tối">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5v17M12 7.5h4.5M12 12h8M12 16.5h4.5" /></svg><span id="themeLabel">Nền tối</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="tabs-nav" role="tablist" aria-label="Chức năng chính">
+      <button class="tab-btn active" id="tabbtn-roadmap" data-tab="roadmap" role="tab" aria-selected="true" aria-controls="tab-roadmap" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M12 6.5h8M12 12.5h8M12 18.5h8" /></svg>
+        <span class="tab-long">Lộ trình &amp; Checklist</span><span class="tab-short">Lộ trình</span>
+        <span class="tab-pill" id="pillRoadmap">0%</span>
+      </button>
+      <button class="tab-btn" id="tabbtn-quiz" data-tab="quiz" role="tab" aria-selected="false" aria-controls="tab-quiz" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 16.8v.1" /></svg>
+        <span class="tab-long">Quiz song ngữ</span><span class="tab-short">Quiz</span>
+        <span class="tab-pill" id="pillQuiz">0/20</span>
+      </button>
+      <button class="tab-btn" id="tabbtn-rubric" data-tab="rubric" role="tab" aria-selected="false" aria-controls="tab-rubric" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9zM12 8l5 4-5 5-3-5z" /></svg>
+        <span class="tab-long">Tự đánh giá &amp; Radar</span><span class="tab-short">Đánh giá</span>
+        <span class="tab-pill" id="pillRubric">2.0</span>
+      </button>
+      <button class="tab-btn" id="tabbtn-errors" data-tab="errors" role="tab" aria-selected="false" aria-controls="tab-errors" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6zM6 3v18M10 8h5M10 12h5" /></svg>
+        <span class="tab-long">Nhật ký lỗi sai</span><span class="tab-short">Lỗi sai</span>
+        <span class="tab-pill" id="pillErrors">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="app-main">
+  <div class="app-content">
+
+  <!-- KPI Summary Strip -->
+  <section class="kpi-strip" aria-label="Tổng quan tiến độ">
+    <div class="kpi-card">
+      <div class="kpi-label">Tiến độ lộ trình</div>
+      <div class="kpi-value" id="kpiRoadmap">0%</div>
+      <div class="kpi-sub" id="kpiRoadmapSub">0 / 16 mục hoàn thành</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Trắc nghiệm (Quiz)</div>
+      <div class="kpi-value" id="kpiQuiz">0 / 20</div>
+      <div class="kpi-sub" id="kpiQuizSub">Chưa trả lời câu nào</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Điểm Rubric TB</div>
+      <div class="kpi-value" id="kpiRubric">2.0 / 5</div>
+      <div class="kpi-sub" id="kpiRubricSub">Đang phát triển</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Nhật ký lỗi sai</div>
+      <div class="kpi-value" id="kpiErrors">0</div>
+      <div class="kpi-sub" id="kpiErrorsSub">Ghi nhận để không lặp lại</div>
+    </div>
+  </section>
+
+  <!-- TAB 1: ROADMAP & CHECKLIST -->
+  <section class="tab-panel active" id="tab-roadmap" role="tabpanel" aria-labelledby="tabbtn-roadmap">
+    <div class="section-head">
+      <div>
+        <h2>Tiến độ tái lập bài báo kháng sinh trong sữa</h2>
+      </div>
+    </div>
+
+    <div class="card overview">
+      <div>
+        <div class="overview-label">Đã hoàn thành</div>
+        <div class="roadmap-pct" id="overallProgressPct">0%</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="overallProgressBar" style="width: 0%;"></div>
+        </div>
+      </div>
+      <!-- Vòng quét CV minh họa: đường màu ngọc dài dần theo % hoàn thành -->
+      <div class="cv-figure" aria-hidden="true">
+        <svg viewBox="0 0 240 150">
+          <line class="cv-axis" x1="8" y1="130" x2="232" y2="130" />
+          <path class="cv-base" d="M14 84 C50 82 84 80 108 70 C128 61 134 22 150 22 C166 22 166 50 182 50 C200 50 214 36 226 22 C224 50 214 66 192 70 C160 76 136 78 122 88 C108 98 104 118 90 118 C74 118 72 100 54 96 C38 93 22 92 14 84 Z" />
+          <path class="cv-trace" id="cvTrace" pathLength="100" d="M14 84 C50 82 84 80 108 70 C128 61 134 22 150 22 C166 22 166 50 182 50 C200 50 214 36 226 22 C224 50 214 66 192 70 C160 76 136 78 122 88 C108 98 104 118 90 118 C74 118 72 100 54 96 C38 93 22 92 14 84 Z" />
+          <text class="cv-tick" x="8" y="145">−0.8 V</text>
+          <text class="cv-tick" x="232" y="145" text-anchor="end">+1.8 V</text>
+        </svg>
+      </div>
+      <div class="milestone-stepper" id="milestoneStepper"></div>
+    </div>
+
+    <div class="milestones-grid" id="milestonesContainer"></div>
+  </section>
+
+  <!-- TAB 2: QUIZ (20 BILINGUAL QUESTIONS) -->
+  <section class="tab-panel" id="tab-quiz" role="tabpanel" aria-labelledby="tabbtn-quiz">
+      <div class="section-head">
+        <div>
+          <h2>Trắc nghiệm song ngữ Anh–Việt (20 câu)</h2>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-sm" id="btnShowSummary" type="button">Xem tổng kết điểm</button>
+          <button class="btn btn-sm btn-danger" id="btnResetQuiz" type="button">Làm lại Quiz</button>
+        </div>
+      </div>
+
+      <div class="quiz-toolbar">
+        <div class="filter-pills" id="quizTopicFilters"></div>
+        <div class="quiz-score" id="quizScoreInline">
+          Đúng: 0 / 0 đã làm
+        </div>
+      </div>
+
+      <div class="quiz-nav-grid" id="quizNavGrid"></div>
+      <div id="quizStage"></div>
+      <div id="quizSummaryMount"></div>
+  </section>
+
+  <!-- TAB 3: RUBRIC & SVG RADAR CHART -->
+  <section class="tab-panel" id="tab-rubric" role="tabpanel" aria-labelledby="tabbtn-rubric">
+    <div class="rubric-layout">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>Thang tự đánh giá năng lực (1–5)</h2>
+          </div>
+        </div>
+        <div id="rubricSlidersContainer"></div>
+      </div>
+
+      <div class="card radar-card">
+        <div class="section-head">
+          <div>
+            <h2>Biểu đồ mạng nhện (SVG Radar Chart)</h2>
+          </div>
+          <span class="tag tag-teal" id="rubricLevelBadge">Mức trung bình</span>
+        </div>
+
+        <svg id="radarSvg" class="radar-svg" viewBox="0 0 360 330" role="img" aria-label="Biểu đồ Radar 4 kỹ năng Machine Learning"></svg>
+
+        <div class="radar-legend">
+          <span><span class="legend-swatch"></span>Năng lực hiện tại</span>
+          <span><span class="legend-swatch target"></span>Mục tiêu tái lập (4.0)</span>
+        </div>
+
+        <div class="advice-box" id="rubricAdviceBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: ERROR LOG -->
+  <section class="tab-panel" id="tab-errors" role="tabpanel" aria-labelledby="tabbtn-errors">
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <h2>Ghi nhận lỗi sai mới (Error Log)</h2>
+        </div>
+      </div>
+
+      <form id="errorForm">
+        <div class="error-form-grid">
+          <div class="form-field">
+            <label for="errTitle">Tiêu đề lỗi *</label>
+            <input class="input" id="errTitle" type="text" required placeholder="VD: Quên stratify=y khi chia tập" />
+          </div>
+          <div class="form-field">
+            <label for="errCategory">Phân loại *</label>
+            <select class="select" id="errCategory">
+              <option value="Code">Code</option>
+              <option value="Thống kê">Thống kê</option>
+              <option value="Dữ liệu">Dữ liệu</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="errMilestone">Thuộc mốc</label>
+            <select class="select" id="errMilestone">
+              <option value="Mốc 1: Khám phá CV">Mốc 1: Khám phá CV</option>
+              <option value="Mốc 2: Mô hình nền">Mốc 2: Mô hình nền</option>
+              <option value="Mốc 3: CatBoost">Mốc 3: CatBoost</option>
+              <option value="Mốc 4: Biểu đồ & Báo cáo">Mốc 4: Biểu đồ &amp; Báo cáo</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="errDetail">Nguyên nhân gốc &amp; Cách khắc phục *</label>
+          <textarea class="textarea" id="errDetail" required placeholder="Mô tả triệu chứng, vì sao sai, và quy tắc phòng tránh cho lần sau..."></textarea>
+        </div>
+
+        <div class="btn-row end">
+          <button class="btn" type="reset">Xóa ô nhập</button>
+          <button class="btn btn-primary" type="submit">+ Lưu vào Nhật ký lỗi</button>
+        </div>
+      </form>
+    </div>
+
+    <div>
+      <div class="error-filter-bar">
+        <div class="filter-pills" id="errorFilterPills"></div>
+        <input class="input search-box" id="errorSearchInput" type="search" aria-label="Tìm trong nhật ký lỗi" placeholder="Tìm theo từ khóa lỗi..." />
+      </div>
+      <div class="error-list" id="errorListContainer"></div>
+    </div>
+  </section>
+
+  </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// === DATA (QUIZ & ROADMAP) ===
+// Toàn bộ dữ liệu được gom thành các mảng JSON gọn ở đây để dễ cập nhật mỗi tuần.
+
+const ROADMAP_DATA = [
+  {
+    id: "m1",
+    number: 1,
+    shortTitle: "Khám phá CV",
+    title: "Mốc 1: Khám phá dữ liệu CV (Cyclic Voltammetry EDA)",
+    subtitle: "Hiểu tín hiệu quét thế điện hóa (-0.8 V ↔ +1.8 V, 1040 điểm dòng I/A) và phát hiện rủi ro rò rỉ dữ liệu.",
+    items: [
+      {
+        id: "m1_1",
+        tag: "EDA",
+        title: "Kiểm tra cấu trúc file thô Ivium & bảng CSV tổng hợp",
+        detail: "Đối chiếu cột time/s, E/V, I/A (bước 5 mV, 1040 điểm) giữa IviumData (16 lớp, 925 mẫu) và ivium_new_data (6 lớp, 1377 mẫu)."
+      },
+      {
+        id: "m1_2",
+        tag: "Dữ liệu",
+        title: "Phân tích mất cân bằng lớp, ngoại lai & cột chu kỳ (cycle)",
+        detail: "Thống kê số mẫu mỗi lớp kháng sinh so với sữa sạch (milk), kiểm tra NaN/nhiễu điện cực và định danh các chu kỳ đo lặp trên cùng mẫu."
+      },
+      {
+        id: "m1_3",
+        tag: "Trực quan",
+        title: "Vẽ đường cong CV trung bình ± độ lệch chuẩn theo kháng sinh & nồng độ",
+        detail: "Quan sát vùng đỉnh oxy hóa/khử đặc trưng và sự dịch chuyển điện thế khi nồng độ thay đổi từ 10⁻¹⁰ đến 10⁻⁶ M."
+      },
+      {
+        id: "m1_4",
+        tag: "Anti-Leakage",
+        title: "Chốt giao thức chia tập Train / Val / Test chống Data Leakage",
+        detail: "Dùng StratifiedKFold cho bài toán mất cân bằng và kiểm tra tách nhóm theo mẫu vật lý (GroupKFold) để chu kỳ cùng một lọ sữa không nằm cả ở train và test."
+      }
+    ]
+  },
+  {
+    id: "m2",
+    number: 2,
+    shortTitle: "Mô hình nền",
+    title: "Mốc 2: Chạy mô hình nền (Baseline Models)",
+    subtitle: "Xây dựng chuẩn đối chứng minh bạch với Pipeline scikit-learn sạch rò rỉ trước khi chạy mô hình phức tạp.",
+    items: [
+      {
+        id: "m2_1",
+        tag: "Pipeline",
+        title: "Đóng gói Pipeline tiền xử lý (StandardScaler / PCA) đúng chuẩn",
+        detail: "Bắt buộc fit scaler và PCA chỉ trên X_train bên trong scikit-learn Pipeline, tuyệt đối không fit trên toàn bộ tập dữ liệu."
+      },
+      {
+        id: "m2_2",
+        tag: "Baseline",
+        title: "Huấn luyện mô hình nền phân loại (Binary, Multi, Full)",
+        detail: "Chạy Logistic Regression, SVM (RBF), KNN và Random Forest với random_state cố định để thiết lập mốc hiệu năng cơ sở."
+      },
+      {
+        id: "m2_3",
+        tag: "Metrics",
+        title: "Đánh giá đa chỉ số: Confusion Matrix, Precision, Recall, F1-macro, ROC-AUC",
+        detail: "Kiểm tra riêng Recall lớp milk và từng kháng sinh thay vì chỉ nhìn Accuracy tổng thể."
+      },
+      {
+        id: "m2_4",
+        tag: "Regression",
+        title: "Thiết lập baseline hồi quy nồng độ (Ridge & RandomForestRegressor)",
+        detail: "So sánh MAE, RMSE, R² trên thang nồng độ gốc (M) và thang logarit pC = -log10(C) để tránh sai số bị chi phối bởi bậc 10⁻⁶ M."
+      }
+    ]
+  },
+  {
+    id: "m3",
+    number: 3,
+    shortTitle: "Đối chứng CatBoost",
+    title: "Mốc 3: Đối chứng CatBoost & Kiểm định chặt chẽ",
+    subtitle: "Tái lập CatBoost từ bài báo, tinh chỉnh siêu tham số và phản biện trực tiếp giao thức đánh giá của mã nguồn gốc.",
+    items: [
+      {
+        id: "m3_1",
+        tag: "CatBoost",
+        title: "Tái lập CatBoostClassifier & CatBoostRegressor trên 4 tác vụ",
+        detail: "Chạy đủ 4 tác vụ: binary (milk vs antibiotic), multi (5 hoặc 15 kháng sinh), full (kèm milk) và regression (định lượng nồng độ)."
+      },
+      {
+        id: "m3_2",
+        tag: "Tuning",
+        title: "Tinh chỉnh siêu tham số & Early Stopping chống Overfitting",
+        detail: "Thử nghiệm depth (2, 4, 6), learning_rate, l2_leaf_reg (5, 15, 25) và early_stopping_rounds trên tập Validation / K-Fold CV."
+      },
+      {
+        id: "m3_3",
+        tag: "Phản biện",
+        title: "Đối chứng chia ngẫu nhiên (code gốc) vs chia Stratified / Group",
+        detail: "Đo chênh lệch điểm F1/AUC giữa hai cách chia để định lượng mức độ lạc quan ảo nếu có rò rỉ chu kỳ đo lặp."
+      },
+      {
+        id: "m3_4",
+        tag: "Benchmark",
+        title: "Lập bảng so sánh CatBoost với Baseline & kết quả công bố (XGBoost/FEDOT)",
+        detail: "Ghi nhận Mean ± Std qua các fold, thời gian huấn luyện và phân tích trường hợp mô hình nhầm lẫn giữa các kháng sinh cùng nhóm β-lactam."
+      }
+    ]
+  },
+  {
+    id: "m4",
+    number: 4,
+    shortTitle: "Biểu đồ & Báo cáo",
+    title: "Mốc 4: Vẽ biểu đồ học thuật & Viết báo cáo tái lập",
+    subtitle: "Chuyển kết quả thực nghiệm thành biểu đồ rõ ràng chuẩn công bố và báo cáo có tư duy phản biện.",
+    items: [
+      {
+        id: "m4_1",
+        tag: "Viz",
+        title: "Vẽ bộ biểu đồ phân loại chuẩn học thuật (300 DPI / SVG)",
+        detail: "Normalized Confusion Matrix, đường cong ROC/PR đa lớp và Learning Curve (Train vs Validation Loss) có ghi rõ đơn vị, chú giải."
+      },
+      {
+        id: "m4_2",
+        tag: "Interpret",
+        title: "Vẽ biểu đồ hồi quy Actual vs Predicted & Feature Importance theo điện thế E/V",
+        detail: "Ánh xạ tầm quan trọng đặc trưng của CatBoost ngược lại trục thế E/V (-0.8 đến +1.8 V) để diễn giải vật lý–điện hóa."
+      },
+      {
+        id: "m4_3",
+        tag: "Report",
+        title: "Viết phần Thảo luận & Giới hạn phương pháp (Discussion & Limitations)",
+        detail: "Phân tích ảnh hưởng nền sữa thực tế, tạo phức ion kim loại gây trôi điện thế, giới hạn phát hiện so với ngưỡng MRL."
+      },
+      {
+        id: "m4_4",
+        tag: "Reproduce",
+        title: "Đóng gói mã nguồn tái lập sạch (Notebook + requirements + README)",
+        detail: "Đảm bảo chạy lại từ đầu đến cuối trong .venv không lỗi, không hardcode đường dẫn máy cá nhân."
+      }
+    ]
+  }
+];
+
+const QUIZ_DATA = [
+  // --- CHỦ ĐỀ 1: NỀN TẢNG ML (4 câu) ---
+  {
+    id: 1,
+    topic: "Nền tảng ML",
+    difficulty: "Cơ bản",
+    question_vi: "Trong bài báo cảm biến điện hóa phát hiện kháng sinh trong sữa, tác vụ dự đoán nồng độ kháng sinh (từ 10⁻¹⁰ đến 10⁻⁶ M) từ 1040 điểm dòng điện CV thuộc loại bài toán nào?",
+    question_en: "In the milk antibiotic electrochemical sensor study, predicting antibiotic concentration (10⁻¹⁰ to 10⁻⁶ M) from 1,040 CV current points belongs to which ML problem type?",
+    options: [
+      { vi: "Học có giám sát — Hồi quy (Supervised Regression)", en: "Supervised Learning — Regression" },
+      { vi: "Học có giám sát — Phân lớp đa lớp (Multiclass Classification)", en: "Supervised Learning — Multiclass Classification" },
+      { vi: "Học không giám sát — Phân cụm (Unsupervised Clustering)", en: "Unsupervised Learning — Clustering" },
+      { vi: "Học tăng cường (Reinforcement Learning)", en: "Reinforcement Learning" }
+    ],
+    answer: 0,
+    explanation_vi: "Đầu ra là một đại lượng liên tục (nồng độ mol/L) và dữ liệu huấn luyện có nhãn nồng độ thực tế (ground truth), nên đây là bài toán Supervised Regression. Trong khi đó, nhận diện sữa sạch vs kháng sinh (binary) hoặc nhận diện loại kháng sinh (multi) là Classification.",
+    explanation_en: "Because the target is a continuous quantity (concentration) with known ground-truth labels during training, this is Supervised Regression. Identifying milk vs. antibiotic or antibiotic type is Classification.",
+    source: "Machine Learning cơ bản (Ch. 5, Ch. 7) & ACS AMI 2023 (parce_ivium.py)"
+  },
+  {
+    id: 2,
+    topic: "Nền tảng ML",
+    difficulty: "Trung bình",
+    question_vi: "Theo sách Machine Learning cơ bản (Chương 7), hai hạn chế lớn nhất của Linear Regression truyền thống với hàm mất mát bình phương sai số (MSE) là gì?",
+    question_en: "According to Machine Learning cơ bản (Chapter 7), what are the two major limitations of standard Linear Regression with squared-error loss?",
+    options: [
+      { vi: "Nhạy cảm mạnh với điểm nhiễu (outliers) và không biểu diễn tốt các quan hệ phi tuyến phức tạp", en: "High sensitivity to noise/outliers and inability to model complex nonlinear relationships directly" },
+      { vi: "Không bao giờ có nghiệm đóng và luôn yêu cầu GPU để huấn luyện", en: "Never has a closed-form solution and always requires a GPU" },
+      { vi: "Chỉ áp dụng được cho bài toán phân loại nhị phân", en: "Only applicable to binary classification problems" },
+      { vi: "Không thể kết hợp với kỹ thuật Regularization (L2)", en: "Cannot be combined with L2 regularization" }
+    ],
+    answer: 0,
+    explanation_vi: "Chương 7 chỉ rõ: (1) Sai số bình phương làm một điểm nhiễu đơn lẻ kéo lệch đường hồi quy rất mạnh (cần tiền xử lý nhiễu hoặc dùng Huber loss); (2) Hàm tuyến tính khó mô tả quan hệ phi tuyến phức tạp như tín hiệu điện hóa đa thành phần.",
+    explanation_en: "Chapter 7 highlights that squared error makes OLS very sensitive to outliers (motivating preprocessing or Huber loss), and linear functions cannot capture complex nonlinear patterns without feature transformations.",
+    source: "book_ML_color.pdf — Chương 7.4.2 (Hạn chế của Linear Regression)"
+  },
+  {
+    id: 3,
+    topic: "Nền tảng ML",
+    difficulty: "Cơ bản",
+    question_vi: "Sự khác biệt cốt lõi giữa Tham số mô hình (Model Parameters) và Siêu tham số (Hyperparameters) là gì?",
+    question_en: "What is the core difference between Model Parameters and Hyperparameters?",
+    options: [
+      { vi: "Tham số mô hình được học tự động từ dữ liệu huấn luyện (VD: trọng số w, ngưỡng chia cây); siêu tham số do người dùng thiết lập trước và tinh chỉnh qua Validation (VD: depth, learning_rate, λ)", en: "Model parameters are learned from training data (e.g., weights w, tree split thresholds); hyperparameters are set before training and tuned via validation (e.g., depth, learning_rate, λ)" },
+      { vi: "Siêu tham số được cập nhật bằng Gradient Descent ở mỗi epoch, còn tham số mô hình luôn cố định", en: "Hyperparameters are updated via Gradient Descent every epoch, while model parameters remain fixed" },
+      { vi: "Tham số mô hình chỉ tồn tại ở Neural Network, không tồn tại ở CatBoost", en: "Model parameters only exist in Neural Networks, not in CatBoost" },
+      { vi: "Hai khái niệm này hoàn toàn giống nhau", en: "The two terms are completely identical" }
+    ],
+    answer: 0,
+    explanation_vi: "Trong CatBoost hay Ridge Regression, các giá trị như depth, l2_leaf_reg, learning_rate hay λ là Hyperparameters phải chọn bằng Validation/CV; còn trọng số w hoặc các nút chia của cây quyết định là Model Parameters được tối ưu trên tập Train.",
+    explanation_en: "Hyperparameters (depth, l2_leaf_reg, learning_rate, λ) govern model capacity and training behavior and are selected via validation; model parameters are learned directly from the training data.",
+    source: "book_ML_color.pdf — Chương 5 & Chương 8.2"
+  },
+  {
+    id: 4,
+    topic: "Nền tảng ML",
+    difficulty: "Trung bình",
+    question_vi: "Mỗi đường cong CV trong bộ dữ liệu Ivium có tới 1040 đặc trưng (dòng điện tại từng bước 5 mV) trong khi số mẫu chỉ khoảng 925–1377. Tại sao giảm chiều bằng PCA lại hữu ích cho các mô hình nền như KNN hay Logistic Regression?",
+    question_en: "Each Ivium CV curve has 1,040 features (current every 5 mV) while the dataset has ~925–1,377 samples. Why is PCA useful for baseline models like KNN or Logistic Regression?",
+    options: [
+      { vi: "Giảm đa cộng tuyến giữa các điểm điện thế liền kề, loại bớt nhiễu chiều cao và giảm 'lời nguyền số chiều'", en: "Reduces multicollinearity among adjacent potential points, filters high-dimensional noise, and mitigates the curse of dimensionality" },
+      { vi: "PCA làm tăng số lượng mẫu sữa sạch lên gấp đôi", en: "PCA doubles the number of clean milk samples" },
+      { vi: "PCA giúp mô hình tự động biết tên hóa học của kháng sinh mà không cần nhãn y", en: "PCA automatically discovers chemical names without target labels" },
+      { vi: "PCA bắt buộc phải chạy trước CatBoost thì CatBoost mới biên dịch được", en: "PCA is strictly required before CatBoost can execute" }
+    ],
+    answer: 0,
+    explanation_vi: "Các điểm dòng điện cách nhau 5 mV trên cùng một đường cong CV có tương quan cực cao. Với số đặc trưng p ≈ N (1040 vs ~1000), các mô hình dựa trên khoảng cách (KNN) hoặc ma trận hiệp phương sai dễ bị nhiễu và suy biến; PCA nén năng lượng tín hiệu vào ít thành phần trực giao hơn.",
+    explanation_en: "Adjacent 5 mV CV points are strongly correlated. When p ≈ N, distance-based and linear models suffer from collinearity and the curse of dimensionality; PCA compresses variance into fewer orthogonal components.",
+    source: "book_ML_color.pdf — Chương 21 (PCA) & 02_data Ivium CV structure"
+  },
+
+  // --- CHỦ ĐỀ 2: CHỐNG DATA LEAKAGE (4 câu) ---
+  {
+    id: 5,
+    topic: "Chống Data Leakage",
+    difficulty: "Cơ bản",
+    question_vi: "Khi chuẩn hóa dữ liệu bằng Standardization (trừ trung bình, chia độ lệch chuẩn) trước khi huấn luyện, cách làm nào ĐÚNG để tránh Data Leakage?",
+    question_en: "When applying Standardization (zero mean, unit variance) before training, which procedure is CORRECT to prevent Data Leakage?",
+    options: [
+      { vi: "Chỉ gọi fit_transform() trên tập Train, sau đó dùng đúng giá trị mean và std đó để gọi transform() trên tập Val/Test", en: "Call fit_transform() on the Training set only, then reuse that mean and std to transform() Val/Test" },
+      { vi: "Gọi fit_transform() trên toàn bộ X trước khi chạy train_test_split() để đồng bộ phân phối", en: "Call fit_transform() on the entire X before train_test_split() to align distributions" },
+      { vi: "Gọi fit_transform() riêng lẻ trên tập Test để Test có trung bình đúng bằng 0", en: "Call fit_transform() independently on the Test set so Test has exact zero mean" },
+      { vi: "Không bao giờ được chuẩn hóa dữ liệu cảm biến điện hóa", en: "Never normalize electrochemical sensor data" }
+    ],
+    answer: 0,
+    explanation_vi: "Sách Machine Learning cơ bản (Chương 6.5) nhấn mạnh: min, max, mean, std phải tính hoàn toàn từ tập huấn luyện. Nếu fit trên cả tập Test, thông tin phân phối của dữ liệu tương lai đã bị rò rỉ vào mô hình (Preprocessing Leakage).",
+    explanation_en: "As emphasized in Chapter 6.5, scaling statistics (min, max, mean, std) must be estimated strictly from the training set. Fitting on the full dataset leaks test distribution statistics into training.",
+    source: "book_ML_color.pdf — Chương 6.5 (Feature Normalization)"
+  },
+  {
+    id: 6,
+    topic: "Chống Data Leakage",
+    difficulty: "Nâng cao",
+    question_vi: "Trong dữ liệu CV (`all_data_IviumData_regression.csv`), mỗi mẫu sữa pha kháng sinh thường được quét lặp nhiều chu kỳ (`cycle` 1, 2, 3...) trên cùng điện cực. Rủi ro nào xảy ra nếu dùng `train_test_split` ngẫu nhiên từng dòng?",
+    question_en: "In the CV dataset, each antibiotic-spiked milk sample is scanned over multiple repeated cycles (`cycle` 1, 2, 3...) on the same electrode. What risk arises from a naive row-wise random `train_test_split`?",
+    options: [
+      { vi: "Rò rỉ theo nhóm (Group Data Leakage): các chu kỳ gần như giống hệt nhau của cùng một mẫu vật lý rơi vào cả Train và Test, làm điểm Test cao giả tạo", en: "Group Data Leakage: near-duplicate CV cycles from the same physical sample appear in both Train and Test, inflating test metrics artificially" },
+      { vi: "Mô hình sẽ không thể hội tụ vì dữ liệu bị xáo trộn", en: "The model will fail to converge due to shuffling" },
+      { vi: "Chỉ xảy ra lỗi khi dùng Linear Regression, còn CatBoost tự miễn nhiễm", en: "Only affects Linear Regression; CatBoost is immune" },
+      { vi: "Không có rủi ro nào vì mỗi chu kỳ quét đều là một dòng riêng trong CSV", en: "No risk because each scan cycle is a separate CSV row" }
+    ],
+    answer: 0,
+    explanation_vi: "Các chu kỳ lặp của cùng một lần đo mang dấu vết nền (baseline drift, trạng thái bề mặt điện cực) rất giống nhau. Mô hình cây như CatBoost dễ 'học thuộc' mẫu vật lý đó thay vì học đặc trưng kháng sinh tổng quát. Cần kiểm chứng bằng GroupKFold / tách theo ID mẫu đo gốc.",
+    explanation_en: "Repeated cycles of the same physical sample share electrode surface state and baseline drift. Tree ensembles can memorize the vial instead of generalizing to new samples; GroupKFold by sample ID prevents this leakage.",
+    source: "Phản biện mã nguồn 02_data/code/models/start.py & all_data_IviumData_regression.csv"
+  },
+  {
+    id: 7,
+    topic: "Chống Data Leakage",
+    difficulty: "Trung bình",
+    question_vi: "Nếu bạn thực hiện chọn lọc đặc trưng (Feature Selection) hoặc chạy PCA trên toàn bộ 100% dữ liệu rồi mới chạy 5-Fold Cross-Validation, điều gì sẽ xảy ra?",
+    question_en: "If you perform Feature Selection or PCA on 100% of the dataset before running 5-Fold Cross-Validation, what happens?",
+    options: [
+      { vi: "Điểm Cross-Validation bị lạc quan quá mức do thông tin các fold kiểm định đã tham gia chọn đặc trưng/trục PCA", en: "Cross-Validation scores become optimistically biased because validation folds already influenced feature selection/PCA axes" },
+      { vi: "Điểm Cross-Validation luôn thấp hơn thực tế", en: "Cross-Validation scores are always underestimated" },
+      { vi: "Kết quả hoàn toàn tương đương việc đặt PCA bên trong scikit-learn Pipeline", en: "Results are mathematically identical to placing PCA inside a scikit-learn Pipeline" },
+      { vi: "Chương trình Python sẽ báo lỗi ValueError ngay lập tức", en: "Python immediately raises a ValueError" }
+    ],
+    answer: 0,
+    explanation_vi: "Mọi bước biến đổi phụ thuộc dữ liệu (Scaler, Imputer, PCA, Feature Selection, SMOTE) phải nằm TRONG vòng lặp CV (lý tưởng nhất là gói trong `sklearn.pipeline.Pipeline`) để fold validation luôn là dữ liệu hoàn toàn chưa từng thấy.",
+    explanation_en: "Every data-dependent preprocessing step (scaling, imputation, PCA, feature selection) must execute strictly inside each CV fold via a Pipeline so validation folds remain truly unseen.",
+    source: "book_ML_color.pdf — Chương 8.2 (Cross-validation)"
+  },
+  {
+    id: 8,
+    topic: "Chống Data Leakage",
+    difficulty: "Trung bình",
+    question_vi: "Tại sao trong thực hành ML khoa học ta không được dùng tập Test (Test set) lặp đi lặp lại để chọn siêu tham số (`depth`, `learning_rate`, số cây)?",
+    question_en: "Why must we NOT repeatedly use the Test set to select hyperparameters (`depth`, `learning_rate`, number of trees)?",
+    options: [
+      { vi: "Vì chọn cấu hình tốt nhất dựa trên Test sẽ gây Overfitting ngầm lên tập Test, làm mất giá trị ước lượng không thiên lệch khả năng tổng quát hóa", en: "Selecting the best configuration on Test causes implicit overfitting to the Test set, destroying its role as an unbiased generalization estimate" },
+      { vi: "Vì tập Test không có nhãn y", en: "Because the Test set has no y labels" },
+      { vi: "Vì scikit-learn cấm gọi hàm predict() trên tập Test quá 1 lần", en: "Because scikit-learn forbids calling predict() on Test more than once" },
+      { vi: "Vì tập Test luôn lớn hơn tập Train", en: "Because the Test set is always larger than the Train set" }
+    ],
+    answer: 0,
+    explanation_vi: "Tập Validation (hoặc K-Fold CV trong nội bộ Train) dùng để chọn mô hình và siêu tham số. Tập Test phải được 'khóa kín' (hold-out) và chỉ mở ra ở bước đánh giá cuối cùng sau khi đã chốt mô hình.",
+    explanation_en: "Use a Validation set or K-Fold CV inside Training for model/hyperparameter selection. The Test set must remain untouched until final evaluation to provide an unbiased estimate of real-world performance.",
+    source: "book_ML_color.pdf — Chương 8.2 (Validation)"
+  },
+
+  // --- CHỦ ĐỀ 3: OVERFITTING & REGULARIZATION (4 câu) ---
+  {
+    id: 9,
+    topic: "Overfitting & Regularization",
+    difficulty: "Cơ bản",
+    question_vi: "Dấu hiệu kinh điển trên đường cong học (Learning Curve) cho thấy mô hình đang bị Overfitting (Quá khớp) là gì?",
+    question_en: "What is the classic signature of Overfitting on Training vs. Validation Loss curves?",
+    options: [
+      { vi: "Training Loss tiếp tục giảm rất thấp, nhưng Validation Loss ngừng giảm rồi bắt đầu tăng trở lại (khoảng cách giữa hai đường giãn rộng)", en: "Training Loss keeps decreasing to near zero, while Validation Loss plateaus and starts rising (widening generalization gap)" },
+      { vi: "Cả Training Loss và Validation Loss đều rất cao và nằm ngang", en: "Both Training Loss and Validation Loss remain very high and flat" },
+      { vi: "Validation Loss luôn thấp hơn Training Loss rất nhiều ở mọi vòng lặp", en: "Validation Loss stays far below Training Loss across all iterations" },
+      { vi: "Thời gian chạy mỗi epoch tăng lên gấp đôi", en: "Runtime per epoch doubles" }
+    ],
+    answer: 0,
+    explanation_vi: "Khi cả Train và Val loss đều cao là Underfitting (mô hình quá đơn giản). Khi Train loss cực thấp nhưng Val loss tăng lên là Overfitting — mô hình đang học thuộc cả nhiễu đo của tập huấn luyện.",
+    explanation_en: "High error on both train and validation signals Underfitting. Very low training loss paired with rising validation loss signals Overfitting — memorizing training noise instead of generalizable signal.",
+    source: "book_ML_color.pdf — Chương 8.1 (Overfitting & Underfitting)"
+  },
+  {
+    id: 10,
+    topic: "Overfitting & Regularization",
+    difficulty: "Cơ bản",
+    question_vi: "Trong `catboost.py` của dự án có siêu tham số `early_stopping_rounds: [500]`. Kỹ thuật Early Stopping hoạt động như thế nào?",
+    question_en: "In the project's `catboost.py`, there is a hyperparameter `early_stopping_rounds: [500]`. How does Early Stopping work?",
+    options: [
+      { vi: "Tự động dừng huấn luyện nếu chỉ số trên tập Validation không cải thiện sau 500 vòng lặp liên tiếp, đồng thời giữ lại mô hình tốt nhất", en: "Automatically stops training if the Validation metric does not improve for 500 consecutive iterations, retaining the best model state" },
+      { vi: "Luôn dừng mô hình đúng tại vòng lặp thứ 500 bất kể loss còn giảm hay không", en: "Always stops training at exactly iteration 500 regardless of loss" },
+      { vi: "Xóa ngẫu nhiên 500 mẫu dữ liệu huấn luyện để giảm kích thước tập dữ liệu", en: "Randomly drops 500 training samples to shrink the dataset" },
+      { vi: "Tăng learning rate lên 500 lần ở các vòng cuối", en: "Multiplies the learning rate by 500 in final iterations" }
+    ],
+    answer: 0,
+    explanation_vi: "Early Stopping là biện pháp chống Overfitting hiệu quả và tiết kiệm thời gian tính toán: ngay khi Validation error không còn cải thiện trong một cửa sổ kiên nhẫn (patience = 500 vòng), quá trình thêm cây mới dừng lại.",
+    explanation_en: "Early stopping acts as implicit regularization by halting tree additions once validation performance stops improving for a patience window (500 rounds), preventing overfitting and saving compute.",
+    source: "book_ML_color.pdf — Chương 8.2 & 02_data/code/models/catboost.py"
+  },
+  {
+    id: 11,
+    topic: "Overfitting & Regularization",
+    difficulty: "Trung bình",
+    question_vi: "So sánh tác dụng của L2 Regularization (Ridge / Weight Decay / `l2_leaf_reg`) và L1 Regularization (LASSO) khi thêm vào hàm mất mát:",
+    question_en: "Compare the effects of adding L2 Regularization (Ridge / Weight Decay) versus L1 Regularization (LASSO) to a loss function:",
+    options: [
+      { vi: "L2 co nhỏ đều các trọng số về gần 0 (giúp nghiệm ổn định và ma trận XXᵀ + λI khả nghịch); L1 có xu hướng ép nhiều trọng số bằng đúng 0 (tạo tính thưa / chọn đặc trưng)", en: "L2 shrinks weights smoothly toward zero (stabilizing solutions & making XXᵀ + λI invertible); L1 drives many weights to exact zero (sparsity / feature selection)" },
+      { vi: "L1 làm mọi trọng số đều dương, còn L2 làm mọi trọng số đều âm", en: "L1 makes all weights positive, while L2 makes all weights negative" },
+      { vi: "L2 chỉ áp dụng cho bài toán phân loại, L1 chỉ áp dụng cho hồi quy", en: "L2 only applies to classification, while L1 only applies to regression" },
+      { vi: "Tăng hệ số phạt λ càng lớn thì mô hình càng dễ bị Overfitting", en: "Increasing the penalty λ makes the model more prone to overfitting" }
+    ],
+    answer: 0,
+    explanation_vi: "Trong Chương 7.4.3 và 8.3: Ridge thêm λ||w||₂² làm giảm biên độ trọng số (ngăn dao động mạnh trên dữ liệu nhiễu); LASSO thêm λ||w||₁ tạo nghiệm thưa (sparse). Lưu ý nếu λ quá lớn sẽ dẫn đến Underfitting.",
+    explanation_en: "L2 (λ||w||₂²) penalizes large weights smoothly and guarantees invertibility in Ridge Regression; L1 (λ||w||₁) yields sparse weights useful for feature selection. Excessively large λ causes underfitting.",
+    source: "book_ML_color.pdf — Chương 7.4.3 & Chương 8.3 (Regularization)"
+  },
+  {
+    id: 12,
+    topic: "Overfitting & Regularization",
+    difficulty: "Trung bình",
+    question_vi: "Với tập dữ liệu thực nghiệm điện hóa cỡ nhỏ–trung bình (~1000 đường cong CV, 1040 đặc trưng), việc đặt cây CatBoost quá sâu (VD: `depth=10`) và `l2_leaf_reg` rất nhỏ thường dẫn đến điều gì?",
+    question_en: "On a small-to-medium electrochemical dataset (~1,000 CV curves, 1,040 features), setting CatBoost tree `depth` too high (e.g., `depth=10`) with very small `l2_leaf_reg` typically causes what?",
+    options: [
+      { vi: "Phương sai cao (High Variance / Overfitting) vì cây dễ tách rời từng mẫu nhiễu riêng lẻ; do đó code bài báo chỉ thử lưới depth nhỏ [2, 4, 6] và l2_leaf_reg lớn [5, 15, 25]", en: "High Variance (Overfitting) as deep trees memorize noisy individual curves; hence the paper's grid restricts depth to [2, 4, 6] and higher l2_leaf_reg [5, 15, 25]" },
+      { vi: "Độ chệch cao (High Bias / Underfitting)", en: "High Bias (Underfitting)" },
+      { vi: "Giảm mạnh thời gian huấn luyện xuống còn 1/10", en: "Reduces training time by 10x" },
+      { vi: "Tự động loại bỏ hoàn toàn vấn đề mất cân bằng lớp", en: "Automatically eliminates class imbalance" }
+    ],
+    answer: 0,
+    explanation_vi: "Mỗi cây đối xứng (oblivious tree) của CatBoost có 2^depth lá. Với depth=10 sẽ có tới 1024 lá — ngang tổng số mẫu huấn luyện! Do vậy dùng depth nhỏ (2–6), learning_rate nhỏ và l2_leaf_reg đủ lớn là chiến lược kiểm soát Bias–Variance hợp lý.",
+    explanation_en: "CatBoost oblivious trees have 2^depth leaves; depth=10 creates 1,024 leaves—comparable to the entire sample size! Shallow trees (depth 2–6) plus strong L2 leaf regularization control variance.",
+    source: "book_ML_color.pdf — Ch. 8 & 02_data/code/models/catboost.py"
+  },
+
+  // --- CHỦ ĐỀ 4: CHỈ SỐ ĐÁNH GIÁ (4 câu) ---
+  {
+    id: 13,
+    topic: "Chỉ số đánh giá",
+    difficulty: "Cơ bản",
+    question_vi: "Trong kết quả lưu sẵn `IviumData_old/binary/classification_report.csv`, tập Test có 170 mẫu `antibiotic` và chỉ 11 mẫu `milk`. Accuracy đạt 98.34%, nhưng Recall của lớp `milk` chỉ đạt 72.73%. Điều này minh họa bài học nào?",
+    question_en: "In `IviumData_old/binary/classification_report.csv`, the Test set has 170 `antibiotic` samples vs. only 11 `milk` samples. Accuracy is 98.34%, yet `milk` Recall is only 72.73%. What lesson does this illustrate?",
+    options: [
+      { vi: "Nghịch lý Accuracy (Accuracy Paradox): trên tập mất cân bằng nặng, Accuracy cao che giấu hiệu năng kém ở lớp thiểu số; phải xem thêm Recall từng lớp, Macro-F1 và Confusion Matrix", en: "The Accuracy Paradox: under severe class imbalance, high overall Accuracy masks poor minority-class performance; inspect per-class Recall, Macro-F1, and Confusion Matrix" },
+      { vi: "Accuracy 98.34% chứng minh mô hình đã hoàn hảo và không cần xem chỉ số nào khác", en: "98.34% Accuracy proves the model is perfect and no other metric is needed" },
+      { vi: "Recall lớp milk thấp chứng tỏ mô hình bỏ sót nhiều sữa nhiễm kháng sinh", en: "Low milk recall means many contaminated samples were missed" },
+      { vi: "Tập dữ liệu cần xóa hết lớp milk để Accuracy đạt 100%", en: "Remove the milk class so Accuracy reaches 100%" }
+    ],
+    answer: 0,
+    explanation_vi: "3/11 mẫu sữa sạch bị báo nhầm thành nhiễm kháng sinh (tỷ lệ báo động giả 27.3% trên sữa sạch!), nhưng vì `milk` chỉ chiếm 6% tập Test nên Accuracy vẫn tới 98.34%. Trong công nghiệp sữa, báo nhầm này gây hủy bỏ lô sữa sạch tốn kém — vì vậy phải báo cáo Macro-F1 và từng lớp riêng biệt.",
+    explanation_en: "3 out of 11 clean milk samples were falsely flagged as contaminated (27.3% false alarm on milk), yet overall accuracy stayed at 98.34% because milk is only 6% of the test set. Always report per-class metrics and Macro-F1.",
+    source: "02_data/CatBoost models/IviumData_old/binary/classification_report.csv"
+  },
+  {
+    id: 14,
+    topic: "Chỉ số đánh giá",
+    difficulty: "Trung bình",
+    question_vi: "Trong bài toán sàng lọc an toàn thực phẩm (coi `antibiotic` là lớp Dương tính — Positive), sai lầm nào nguy hiểm hơn về mặt sức khỏe cộng đồng và tương ứng cần ưu tiên chỉ số nào?",
+    question_en: "In food-safety screening (treating `antibiotic` as the Positive class), which error poses the higher public health risk and which metric directly penalizes it?",
+    options: [
+      { vi: "Âm tính giả (False Negative — sữa nhiễm kháng sinh nhưng dự đoán là sữa sạch) nguy hiểm hơn → cần ưu tiên tối đa hóa Recall (Sensitivity) của lớp antibiotic", en: "False Negative (contaminated milk predicted as clean) is more dangerous → prioritize maximizing Recall (Sensitivity) for the antibiotic class" },
+      { vi: "Dương tính giả (False Positive) nguy hiểm hơn cho sức khỏe → chỉ cần tối ưu Precision", en: "False Positive is more dangerous to health → optimize Precision only" },
+      { vi: "Sai số bình phương trung bình (MSE) là chỉ số duy nhất cần xem", en: "Mean Squared Error (MSE) is the only metric to monitor" },
+      { vi: "Cả hai sai lầm có hậu quả hoàn toàn giống nhau nên luôn giữ ngưỡng xác suất 0.5", en: "Both errors have identical consequences so always keep threshold at 0.5" }
+    ],
+    answer: 0,
+    explanation_vi: "Recall = TP / (TP + FN). Nếu FN lớn, sữa tồn dư kháng sinh vượt ngưỡng MRL sẽ lọt ra thị trường gây kháng kháng sinh và dị ứng. Trong thực tế sản xuất, người ta điều chỉnh ngưỡng quyết định (threshold) dựa trên đường cong Precision–Recall và ROC để cân bằng giữa an toàn (Recall cao) và chi phí loại bỏ nhầm (Precision).",
+    explanation_en: "Recall = TP / (TP + FN). High FN lets antibiotic-contaminated milk reach consumers. Adjusting the classification threshold using PR/ROC curves balances high safety (Recall) with acceptable false-alarm cost (Precision).",
+    source: "Machine Learning cơ bản (Evaluation Metrics) & Food Safety Context"
+  },
+  {
+    id: 15,
+    topic: "Chỉ số đánh giá",
+    difficulty: "Trung bình",
+    question_vi: "Trong bài toán phân loại đa lớp (15 loại kháng sinh), sự khác nhau giữa `Macro Avg F1` và `Weighted Avg F1` trong `classification_report` là gì?",
+    question_en: "In multiclass classification (15 antibiotics), what is the difference between `Macro Avg F1` and `Weighted Avg F1` in `classification_report`?",
+    options: [
+      { vi: "Macro Avg tính trung bình cộng bình đẳng mọi lớp (nhạy với lớp yếu/ít mẫu); Weighted Avg nhân trọng số theo số mẫu (support) mỗi lớp", en: "Macro Avg weights every class equally (sensitive to weak/rare classes); Weighted Avg weights each class by its sample support" },
+      { vi: "Macro Avg luôn lớn hơn Weighted Avg trong mọi trường hợp", en: "Macro Avg is always greater than Weighted Avg" },
+      { vi: "Weighted Avg chỉ tính cho lớp có nhiều mẫu nhất", en: "Weighted Avg only evaluates the single largest class" },
+      { vi: "Macro Avg yêu cầu xác suất dự đoán (predict_proba), còn Weighted Avg thì không", en: "Macro Avg requires predicted probabilities whereas Weighted Avg does not" }
+    ],
+    answer: 0,
+    explanation_vi: "Ví dụ ở `IviumData_old/multi`, lớp `tetracycline` chỉ đạt F1 = 0.31 (support=8) và `cefotaxime` đạt 0.50 (support=5). Macro-F1 (0.784) phản ánh rõ điểm yếu ở các kháng sinh khó nhận diện hơn Weighted-F1 (0.806).",
+    explanation_en: "In `IviumData_old/multi`, weak classes like `tetracycline` (F1=0.31) and `cefotaxime` (F1=0.50) pull Macro-F1 down more visibly than Weighted-F1, making Macro-F1 essential when every antibiotic class matters equally.",
+    source: "02_data/CatBoost models/IviumData_old/multi/classification_report.csv"
+  },
+  {
+    id: 16,
+    topic: "Chỉ số đánh giá",
+    difficulty: "Nâng cao",
+    question_vi: "Khi đánh giá mô hình hồi quy dự đoán nồng độ kháng sinh trải rộng 5 bậc độ lớn (`10⁻¹⁰` đến `10⁻⁶` M), nhược điểm của việc chỉ tối ưu `MSE` trên thang nồng độ thô là gì? (Và lỗi code nào từng xuất hiện trong `start.py`?)",
+    question_en: "When regressing antibiotic concentrations spanning 5 orders of magnitude (`10⁻¹⁰` to `10⁻⁶` M), what is the drawback of optimizing raw-scale `MSE` alone? (And what bug appeared in `start.py`?)",
+    options: [
+      { vi: "MSE thang thô bị chi phối hoàn toàn bởi sai số ở nồng độ lớn (10⁻⁶ M) và gần như bỏ qua sai số tương đối ở nồng độ vết (10⁻¹⁰–10⁻⁹ M); ngoài ra `start.py` từng truyền nhầm `scoring='accuracy'` cho `XGBRegressor`!", en: "Raw-scale MSE is dominated by high concentrations (10⁻⁶ M) and ignores huge relative errors at trace levels (10⁻¹⁰–10⁻⁹ M); moreover, `start.py` mistakenly passed `scoring='accuracy'` to `XGBRegressor`!" },
+      { vi: "MSE không thể tính được với số thập phân nhỏ hơn 1", en: "MSE cannot be computed for decimals smaller than 1" },
+      { vi: "R² luôn nằm trong khoảng [0, 1] nên không bao giờ âm", en: "R² is always bounded in [0, 1] and can never be negative" },
+      { vi: "Nên dùng Accuracy cho bài toán hồi quy để dễ so sánh với phân lớp", en: "Use Accuracy for regression to compare directly with classification" }
+    ],
+    answer: 0,
+    explanation_vi: "Sai số 10% ở mức 10⁻⁶ M (10⁻⁷) lớn gấp 1000 lần toàn bộ giá trị ở mức 10⁻¹⁰ M! Vì vậy khi định lượng vết hóa học nên biến đổi mục tiêu sang thang log (VD: `y_log = -log10(conc)`) hoặc đánh giá kèm sai số tương đối. Ngoài ra, đọc kỹ mã nguồn `02_data/code/models/start.py` dòng 185 cho thấy tác giả đã viết nhầm `scoring='accuracy'` trong `GridSearchCV` của `XGBRegressor` — một bài học phản biện thực tế tuyệt vời!",
+    explanation_en: "A 10% error at 10⁻⁶ M dwarfs the entire signal at 10⁻¹⁰ M, so log-transforming concentration (pC = -log10 C) balances errors across decades. Also, inspecting `start.py` line 185 reveals `scoring='accuracy'` accidentally used inside `XGBRegressor`'s GridSearchCV!",
+    source: "02_data/code/code/models/start.py (line 185) & Regression Analysis"
+  },
+
+  // --- CHỦ ĐỀ 5: TÍN HIỆU ĐIỆN HÓA CV & BÀI BÁO (4 câu) ---
+  {
+    id: 17,
+    topic: "Tín hiệu điện hóa CV",
+    difficulty: "Cơ bản",
+    question_vi: "Kỹ thuật Von–Ampe vòng (Cyclic Voltammetry — CV) trong bài báo đo đại lượng nào làm tín hiệu đầu vào cho các thuật toán Machine Learning?",
+    question_en: "In the paper, what physical quantity does Cyclic Voltammetry (CV) record as the input signal for Machine Learning algorithms?",
+    options: [
+      { vi: "Cường độ dòng điện (I/A) biến thiên theo điện thế đặt vào điện cực (E/V) khi quét thế tuyến tính theo chiều thuận rồi quét ngược lại thành chu kỳ kín", en: "Electrical current (I/A) as a function of electrode potential (E/V) swept linearly forward and then reversed in a closed cycle" },
+      { vi: "Phổ hấp thụ ánh sáng tử ngoại theo bước sóng (nm)", en: "Ultraviolet light absorbance versus wavelength (nm)" },
+      { vi: "Khối lượng riêng và độ nhớt của mẫu sữa theo nhiệt độ", en: "Density and viscosity of milk versus temperature" },
+      { vi: "Phổ khối sắc ký lỏng (LC-MS) theo tỷ số khối lượng/điện tích (m/z)", en: "Liquid chromatography mass spectra versus m/z" }
+    ],
+    answer: 0,
+    explanation_vi: "Trong mỗi file đo Ivium (`time/s`, `E/V`, `I/A`), điện thế E quét từ -0.8 V lên +1.8 V rồi quay về -0.795 V với bước 5 mV (tạo thành 1040 điểm dòng điện I/A). Các phản ứng oxy hóa – khử của kháng sinh và tương tác bề mặt điện cực tạo ra 'dấu vân tay điện hóa' (electrochemical fingerprint) đặc trưng.",
+    explanation_en: "Each Ivium measurement sweeps potential E from -0.8 V to +1.8 V and back in 5 mV steps (1,040 current points I/A). Redox reactions and surface interactions generate a characteristic electrochemical fingerprint.",
+    source: "ACS AMI 2023 (DOI: 10.1021/acsami.3c12050) & 02_data/data/IviumData"
+  },
+  {
+    id: 18,
+    topic: "Tín hiệu điện hóa CV",
+    difficulty: "Cơ bản",
+    question_vi: "Hệ cảm biến đa điện cực (multielectrode sensor) trong bài báo sử dụng tổ hợp vật liệu điện cực nào để thu thập dấu vân tay điện hóa phong phú trong sữa tách béo?",
+    question_en: "Which combination of electrode materials is used in the paper's multielectrode sensor system to capture rich electrochemical fingerprints in skimmed milk?",
+    options: [
+      { vi: "Đồng (Cu), Niken (Ni) và Sợi carbon (Carbon fiber)", en: "Copper (Cu), Nickel (Ni), and Carbon fiber" },
+      { vi: "Chỉ dùng một điện cực thủy ngân giọt duy nhất", en: "A single dropping mercury electrode only" },
+      { vi: "Vàng đơn tinh thể kết hợp sợi quang học laser", en: "Single-crystal gold coupled with optical fiber lasers" },
+      { vi: "Điện cực thủy tinh đo pH tiêu chuẩn", en: "Standard glass pH electrode only" }
+    ],
+    answer: 0,
+    explanation_vi: "Bài báo thiết kế hệ đa điện cực gồm đồng (Cu), niken (Ni) và sợi carbon (carbon fiber). Sự kết hợp đa vật liệu giúp tạo ra phản ứng bề mặt khác biệt với từng nhóm kháng sinh, cung cấp thông tin đa dạng hơn nhiều so với một điện cực đơn lẻ.",
+    explanation_en: "The study fabricated a multielectrode system combining copper, nickel, and carbon fiber electrodes, producing distinct surface interactions across antibiotic classes.",
+    source: "ACS Appl. Mater. Interfaces 2023, 15, 52010–52020"
+  },
+  {
+    id: 19,
+    topic: "Tín hiệu điện hóa CV",
+    difficulty: "Trung bình",
+    question_vi: "Theo phân tích cơ chế (kết hợp DFT & mô phỏng docking phân tử) trong bài báo, tại sao việc đọc trực tiếp đỉnh điện thế CV bằng mắt thường trong sữa lại rất khó khăn và cần tới Machine Learning?",
+    question_en: "According to the mechanistic study (DFT & molecular docking) in the paper, why is direct manual peak reading of CV curves in milk difficult, motivating Machine Learning?",
+    options: [
+      { vi: "Sữa là hỗn hợp đa thành phần phức tạp; kháng sinh tạo phức với các ion kim loại có sẵn trong sữa gây trôi điện thế (potential drift) và chồng lấn tín hiệu nền", en: "Milk is a complex multicomponent matrix; antibiotics complex with metal ions naturally present in milk, causing electrode potential drift and overlapping background signals" },
+      { vi: "Sữa không dẫn điện nên dòng điện I/A luôn bằng 0 ở mọi điện thế", en: "Milk is non-conductive so current I/A is always zero" },
+      { vi: "Tất cả 15 loại kháng sinh đều có cấu trúc hóa học y hệt nhau", en: "All 15 antibiotics have identical chemical structures" },
+      { vi: "Thiết bị đo Ivium không xuất được biểu đồ mà chỉ xuất chữ cái", en: "The Ivium potentiostat cannot output numeric curves" }
+    ],
+    answer: 0,
+    explanation_vi: "Protein, chất béo/khoáng và đặc biệt là quá trình tạo phức giữa kháng sinh với ion kim loại tự nhiên trong sữa làm dịch chuyển điện thế đỉnh và chồng chập đường nền. Thuật toán ML khai thác toàn bộ hình dạng 1040 điểm thay vì chỉ dựa vào một đỉnh đơn lẻ cố định.",
+    explanation_en: "Complexation between antibiotics and native metal ions in milk shifts redox potentials and overlaps with milk-matrix currents. ML leverages subtle full-curve patterns across all 1,040 points rather than a single fixed peak.",
+    source: "ACS Appl. Mater. Interfaces 2023 (DOI: 10.1021/acsami.3c12050)"
+  },
+  {
+    id: 20,
+    topic: "Tín hiệu điện hóa CV",
+    difficulty: "Trung bình",
+    question_vi: "Vì sao nhóm thuật toán Gradient Boosting trên cây quyết định (đặc biệt là CatBoost) đạt hiệu năng nổi trội trên dữ liệu CV 1040 chiều của bài báo?",
+    question_en: "Why did Gradient Boosted Decision Trees (especially CatBoost) achieve superior performance on the paper's 1,040-feature CV voltammogram data?",
+    options: [
+      { vi: "Học được các tương tác phi tuyến phức tạp giữa nhiều vùng điện thế (oxy hóa/khử), ít nhạy với khác biệt thang đo giữa các vùng dòng điện và giảm Overfitting tốt nhờ cây đối xứng + L2 regularization", en: "Captures complex nonlinear interactions across oxidation/reduction potential windows, is scale-invariant per feature, and resists overfitting well via oblivious trees + L2 regularization" },
+      { vi: "Vì CatBoost tự động tạo thêm dữ liệu cảm biến vật lý mới ngoài phòng thí nghiệm", en: "Because CatBoost physically synthesizes new lab measurements" },
+      { vi: "Vì cây quyết định luôn tìm ra nghiệm tuyến tính chính xác giống phương trình chuẩn Linear Regression", en: "Because decision trees always compute the exact OLS linear solution" },
+      { vi: "Vì CatBoost bỏ qua 99% các cột điện thế và chỉ dùng cột đầu tiên (-0.8 V)", en: "Because CatBoost ignores 99% of features and only uses -0.8 V" }
+    ],
+    answer: 0,
+    explanation_vi: "Dữ liệu bảng dạng phổ/đường cong điện hóa có tương tác phi tuyến giữa chiều quét thuận và chiều quét ngược. CatBoost sử dụng oblivious trees (cùng tiêu chí chia trên một tầng cây) đóng vai trò điều chuẩn tự nhiên, kết hợp boosting tuần tự sửa lỗi của các cây trước đó, giúp đạt độ chính xác vượt trội trên dữ liệu bảng thực nghiệm.",
+    explanation_en: "CV curves contain nonlinear interactions between anodic and cathodic sweeps. CatBoost's symmetric (oblivious) trees act as structural regularizers while sequential boosting reduces residual errors on tabular sensor data.",
+    source: "ACS AMI 2023 & CatBoost architecture"
+  }
+];
+
+// Từ điển thuật ngữ cho người mới: what = là gì, ex = ví dụ dễ hình dung
+const GLOSSARY_DATA = {
+  dac_trung: { name: "Đặc trưng (feature)", what: "Một con số mô tả mẫu, giống một cột trong bảng Excel. Mỗi mẫu là một dòng, mỗi đặc trưng là một cột.", ex: "Một đường cong CV được đo ở 1040 điểm, nên mỗi mẫu sữa có 1040 cột số." },
+  nhan: { name: "Nhãn (label)", what: "Đáp án đúng đã biết sẵn của một mẫu. Mô hình học bằng cách so dự đoán của nó với nhãn.", ex: "Mẫu sữa này có nhãn “milk” (sạch), mẫu kia có nhãn nồng độ 10⁻⁸ M." },
+  mo_hinh: { name: "Mô hình (model)", what: "Một công thức hoặc bộ quy tắc nhận số liệu vào và đưa ra dự đoán. Máy tự chỉnh công thức đó dựa trên dữ liệu.", ex: "Đưa vào 1040 giá trị dòng điện, mô hình trả lời “có kháng sinh” hoặc “sữa sạch”." },
+  supervised: { name: "Học có / không giám sát", what: "Có giám sát: học từ dữ liệu đã có đáp án. Không giám sát: dữ liệu không có đáp án, máy tự tìm nhóm hoặc cấu trúc.", ex: "Có giám sát như làm bài tập có lời giải; không giám sát như tự xếp một chồng ảnh thành các nhóm giống nhau." },
+  phan_loai_hoi_quy: { name: "Phân loại & Hồi quy", what: "Phân loại (classification) chọn một tên trong danh sách cho sẵn. Hồi quy (regression) đoán một con số.", ex: "“Email này có phải spam không?” là phân loại. “Căn nhà này giá bao nhiêu?” là hồi quy." },
+  linear_reg: { name: "Linear Regression", what: "Mô hình đoán một con số bằng cách nhân mỗi đặc trưng với một trọng số rồi cộng lại. Với một đặc trưng, nó là đường thẳng khớp nhất qua các điểm.", ex: "Giá nhà ≈ diện tích × 30 triệu + 200 triệu." },
+  logistic_reg: { name: "Logistic Regression", what: "Tên có chữ “regression” nhưng dùng để phân loại. Nó cộng các đặc trưng theo trọng số rồi đổi tổng đó thành xác suất từ 0 đến 1.", ex: "Mô hình tính ra 0.92, tức 92% khả năng có kháng sinh. Vì lớn hơn 0.5 nên kết luận là “có”." },
+  knn: { name: "KNN (K láng giềng gần nhất)", what: "Muốn đoán một mẫu mới, tìm K mẫu cũ giống nó nhất rồi lấy ý kiến số đông. “Giống” được đo bằng khoảng cách giữa các con số.", ex: "K = 5: trong 5 đường cong gần nhất có 4 là “penicillin”, nên đoán mẫu mới là penicillin." },
+  pca: { name: "PCA", what: "Cách tóm tắt nhiều cột số thành ít cột mới mà vẫn giữ phần lớn sự khác biệt giữa các mẫu. Mỗi cột mới, gọi là thành phần chính, trộn từ các cột cũ.", ex: "Như chụp bóng một vật 3D lên tường: chọn đúng góc chiếu thì ảnh 2D vẫn cho biết đó là vật gì. PCA tìm góc chiếu tốt đó." },
+  giam_chieu: { name: "Số chiều & Giảm chiều", what: "Số chiều là số đặc trưng của mỗi mẫu. Khi có quá nhiều chiều mà ít mẫu, các mẫu nằm thưa thớt và khó biết mẫu nào thật sự gần nhau; đó là “lời nguyền số chiều”. Giảm chiều là biến nhiều đặc trưng thành ít hơn nhưng cố giữ thông tin quan trọng.", ex: "Từ 1040 cột xuống còn vài chục cột." },
+  tuong_quan: { name: "Tương quan & Đa cộng tuyến", what: "Hai đại lượng tương quan cao khi chúng thay đổi cùng nhau: biết cái này là gần như đoán được cái kia. Khi nhiều đặc trưng trùng thông tin với nhau như vậy, ta gọi là đa cộng tuyến.", ex: "Nhiệt độ lúc 9:00 và 9:01 gần như bằng nhau, nên ghi cả hai không thêm nhiều thông tin." },
+  baseline: { name: "Mô hình nền (baseline)", what: "Mô hình đơn giản chạy trước để làm mốc so sánh. Mô hình phức tạp phải tốt hơn mốc này mới đáng dùng.", ex: "Nếu KNN đạt 90% mà CatBoost cũng 90% thì chưa có lý do chọn CatBoost." },
+  mse: { name: "Hàm mất mát & MSE", what: "Hàm mất mát là con số đo mức sai của mô hình, càng nhỏ càng tốt. MSE lấy từng sai số, bình phương lên rồi tính trung bình.", ex: "Sai 1 đơn vị thì tính 1, sai 10 đơn vị thì tính 100." },
+  ngoai_lai: { name: "Điểm nhiễu / ngoại lai", what: "Giá trị khác hẳn phần còn lại, thường do đo lỗi hoặc trường hợp rất hiếm.", ex: "Cả lớp cao 1.5–1.8 m nhưng có một dòng ghi 17 m vì gõ sai." },
+  phi_tuyen: { name: "Tuyến tính & Phi tuyến", what: "Tuyến tính: đầu vào tăng đều thì đầu ra thay đổi đều, vẽ ra đường thẳng. Phi tuyến: quan hệ cong hoặc đổi chiều.", ex: "Tưới nước cho cây: ít thì cây lớn nhanh hơn, nhưng quá nhiều thì cây úng. Đó là phi tuyến." },
+  huan_luyen: { name: "Huấn luyện (train / fit)", what: "Quá trình cho mô hình xem dữ liệu để nó tự chỉnh các con số bên trong sao cho dự đoán bớt sai.", ex: "Trong scikit-learn, bước này là lệnh model.fit(X_train, y_train)." },
+  trong_so: { name: "Trọng số (weight)", what: "Con số cho biết một đặc trưng ảnh hưởng mạnh hay yếu tới dự đoán.", ex: "Trọng số gần 0 nghĩa là đặc trưng đó hầu như không ảnh hưởng tới kết quả." },
+  cau_hinh: { name: "depth, learning_rate, λ", what: "Ba thiết lập hay gặp: depth là độ sâu của cây, learning_rate là mỗi bước học chỉnh nhiều hay ít, λ (lambda) là mức phạt khi mô hình quá phức tạp.", ex: "CatBoostClassifier(depth=4, learning_rate=0.05, l2_leaf_reg=3)." },
+  train_val_test: { name: "Tập Train / Validation / Test", what: "Dữ liệu chia làm ba phần: Train để học, Validation để so sánh các lựa chọn, Test để chấm điểm cuối cùng.", ex: "Giống sách bài tập, đề thi thử và đề thi thật." },
+  leakage: { name: "Data Leakage (rò rỉ dữ liệu)", what: "Mô hình vô tình được biết thông tin mà khi dùng thật nó không thể có. Điểm số vì thế đẹp hơn năng lực thật.", ex: "Học sinh được xem trước vài câu trong đề thi: điểm cao nhưng không phản ánh đúng sức học." },
+  standardization: { name: "Chuẩn hóa (Standardization)", what: "Đưa các cột số về cùng thang đo: lấy giá trị trừ trung bình rồi chia cho độ lệch chuẩn (mức dao động quanh trung bình).", ex: "Nếu không chuẩn hóa, cột lương (hàng triệu) sẽ lấn át cột tuổi (hàng chục)." },
+  fit_transform: { name: "fit & transform", what: "fit là tính các con số cần dùng từ dữ liệu, ví dụ trung bình. transform là áp dụng các con số đó để biến đổi dữ liệu.", ex: "fit: tính ra trung bình = 50. transform: lấy mọi giá trị trừ đi 50." },
+  chu_ky: { name: "Chu kỳ quét (cycle)", what: "Một lần quét điện thế đi rồi về. Cùng một mẫu sữa thường được quét nhiều lần liên tiếp.", ex: "Giống chụp một người 3 tấm liền nhau: 3 ảnh nhưng vẫn là một người." },
+  chia_ngau_nhien: { name: "train_test_split", what: "Hàm của scikit-learn chia dữ liệu thành phần Train và Test. Mặc định nó xáo trộn rồi chia theo từng dòng, không biết dòng nào thuộc cùng một mẫu.", ex: "test_size=0.2 nghĩa là 80% dòng vào Train và 20% vào Test." },
+  cross_val: { name: "K-Fold Cross-Validation", what: "Chia dữ liệu thành K phần (fold). Lần lượt giữ một phần để kiểm tra, học trên các phần còn lại, rồi lấy điểm trung bình K lần.", ex: "5-Fold: học và kiểm tra 5 lần, mỗi phần được làm bài kiểm tra đúng một lần. Trong câu này “CV” là Cross-Validation, không phải đường cong CV." },
+  feature_sel: { name: "Chọn lọc đặc trưng", what: "Giữ lại những cột hữu ích nhất và bỏ các cột còn lại. Khác với PCA, các cột được giữ vẫn là cột gốc.", ex: "Trong 1040 điểm đo, chỉ giữ 50 điểm khác nhau rõ nhất giữa sữa sạch và sữa nhiễm." },
+  loss_curve: { name: "Learning Curve & Loss", what: "Loss là mức sai của mô hình. Đường cong học ở đây vẽ loss theo thời gian huấn luyện, thường gồm một đường cho Train và một đường cho Validation.", ex: "Trục ngang là số vòng học, trục dọc là loss; đường đi xuống nghĩa là đang bớt sai." },
+  overfitting: { name: "Overfitting (quá khớp)", what: "Mô hình học thuộc dữ liệu đã thấy, kể cả nhiễu, nên làm kém khi gặp dữ liệu mới.", ex: "Học sinh thuộc lòng đáp án bài mẫu nhưng đề đổi số là không làm được." },
+  vong_lap: { name: "Vòng lặp & số cây", what: "Mô hình boosting được xây từng vòng, mỗi vòng thêm một cây nhỏ. Càng nhiều vòng thì mô hình càng phức tạp.", ex: "iterations=1000 nghĩa là thêm tối đa 1000 cây." },
+  regularization: { name: "Regularization (điều chuẩn)", what: "Thêm một khoản “phạt” vào hàm mất mát để mô hình không trở nên quá phức tạp, nhờ đó bớt học thuộc.", ex: "Như quy định viết tóm tắt tối đa 200 chữ: buộc phải chọn ý chính thay vì chép lại tất cả." },
+  l1_l2: { name: "Ký hiệu L1 và L2", what: "Hai cách đo độ lớn của các trọng số để phạt. L1 cộng các giá trị tuyệt đối, L2 cộng các bình phương.", ex: "Với trọng số 3 và −4: L1 = 3 + 4 = 7, L2 bình phương = 9 + 16 = 25." },
+  cay: { name: "Cây quyết định", what: "Mô hình hỏi một chuỗi câu hỏi có/không, đi theo nhánh tới khi gặp “lá” chứa kết quả dự đoán. Độ sâu (depth) là số câu hỏi liên tiếp.", ex: "Dòng tại 0.5 V lớn hơn 2 µA? Có → dòng tại 1.1 V nhỏ hơn 1 µA? Không → đoán “milk”." },
+  catboost: { name: "Boosting & CatBoost", what: "Boosting ghép nhiều cây nhỏ nối tiếp, cây sau tập trung sửa lỗi của các cây trước. CatBoost là một thư viện làm việc này.", ex: "Như nhiều người lần lượt sửa cùng một bài viết, mỗi người sửa phần còn sai." },
+  mat_can_bang: { name: "Mất cân bằng lớp", what: "Một nhóm có rất nhiều mẫu còn nhóm khác có rất ít.", ex: "Trong 100 người có 1 người bệnh. Đoán “ai cũng khỏe” đúng 99% nhưng bỏ sót đúng người cần tìm." },
+  accuracy: { name: "Accuracy", what: "Tỷ lệ dự đoán đúng trên tổng số mẫu, gộp chung mọi lớp.", ex: "Đúng 178 trong 181 mẫu thì accuracy là 98.34%." },
+  recall: { name: "Recall", what: "Trong những mẫu thật sự thuộc một lớp, mô hình tìm ra được bao nhiêu phần trăm.", ex: "Có 11 mẫu sữa sạch, nhận đúng 8 mẫu: recall của lớp sữa sạch = 8/11 ≈ 72.73%." },
+  precision: { name: "Precision", what: "Trong những mẫu mô hình báo là thuộc một lớp, bao nhiêu phần trăm là đúng.", ex: "Báo động 10 lần, 9 lần đúng: precision = 90%." },
+  fp_fn: { name: "Dương tính giả (FP) & Âm tính giả (FN)", what: "FP: không có mà báo có. FN: có mà báo không.", ex: "Chuông báo cháy kêu khi không cháy là FP. Đang cháy mà chuông im là FN." },
+  f1: { name: "F1-score", what: "Một điểm gộp precision và recall. F1 chỉ cao khi cả hai cùng cao.", ex: "Precision 100% nhưng recall 10% thì F1 chỉ khoảng 18%." },
+  support: { name: "Support", what: "Số mẫu thật của mỗi lớp trong tập đang chấm điểm.", ex: "support = 8 nghĩa là chỉ có 8 mẫu của lớp đó, nên sai một mẫu là điểm đổi nhiều." },
+  trung_binh: { name: "Trung bình thường & có trọng số", what: "Trung bình thường coi mọi giá trị ngang nhau. Trung bình có trọng số để một số giá trị tính nhiều hơn.", ex: "Điểm 10 hệ số 1 và điểm 4 hệ số 3: trung bình thường là 7, có trọng số là 5.5." },
+  thang_log: { name: "Thang log & bậc độ lớn", what: "Mỗi bậc độ lớn là gấp 10 lần. Thang log biến phép “gấp 10” thành “cộng 1”, nên các số rất nhỏ và rất lớn nhìn được cùng lúc.", ex: "10⁻¹⁰, 10⁻⁸ và 10⁻⁶ khi lấy −log10 thành 10, 8 và 6." },
+  nong_do: { name: "Nồng độ mol (M)", what: "Lượng chất tan trong một lít dung dịch, tính bằng mol/L và viết tắt là M.", ex: "10⁻⁶ M đặc gấp 10 000 lần 10⁻¹⁰ M." },
+  dien_the_dong: { name: "Điện thế (E) & Dòng điện (I)", what: "Điện thế, đơn vị vôn, giống lực đẩy. Dòng điện, đơn vị ampe, là lượng điện tích chảy qua mỗi giây.", ex: "Với ống nước: điện thế như áp lực nước, dòng điện như lưu lượng chảy." },
+  dien_cuc: { name: "Điện cực", what: "Miếng vật liệu dẫn điện nhúng vào dung dịch, nơi các phản ứng trao đổi electron xảy ra.", ex: "Mỗi vật liệu phản ứng khác nhau với cùng một chất, như mỗi người nếm cùng một món lại chú ý một vị." },
+  duong_cv: { name: "Đường cong CV", what: "CV là Cyclic Voltammetry (von–ampe vòng): thay đổi điện thế đi rồi về, đồng thời ghi tín hiệu của mẫu. Kết quả là một đường cong khép gần kín.", ex: "Mỗi chất có hình dạng đường cong riêng, tương tự dấu vân tay." },
+  oxy_khu: { name: "Oxy hóa – khử & Đỉnh", what: "Oxy hóa là mất electron, khử là nhận electron. Khi phản ứng diễn ra mạnh, đường cong CV nhô lên hoặc lõm xuống thành đỉnh.", ex: "Vị trí đỉnh gợi ý đó là chất gì, còn độ cao đỉnh gợi ý có nhiều hay ít." },
+  dft_docking: { name: "DFT & Docking", what: "Hai cách mô phỏng trên máy tính. DFT tính tính chất electron của phân tử; docking thử xem phân tử này gắn vào phân tử kia ở đâu và chặt đến mức nào.", ex: "Docking giống thử chìa vào ổ khóa trên máy tính trước khi làm thí nghiệm thật." },
+  sua_nen: { name: "Nền mẫu (matrix)", what: "Tất cả những gì có sẵn trong mẫu ngoài chất cần tìm. Chúng có thể làm tín hiệu bị lẫn.", ex: "Tìm kháng sinh trong sữa khó hơn trong nước cất, như nghe một người nói giữa quán đông." }
+};
+
+// Thuật ngữ cần biết trước khi làm từng câu: { id câu hỏi: [khóa trong GLOSSARY_DATA] }
+const QUIZ_TERMS = {
+  1: ["dac_trung", "nhan", "supervised", "phan_loai_hoi_quy", "nong_do"],
+  2: ["linear_reg", "mse", "ngoai_lai", "phi_tuyen"],
+  3: ["mo_hinh", "huan_luyen", "trong_so", "cau_hinh", "train_val_test"],
+  4: ["dac_trung", "giam_chieu", "pca", "knn", "logistic_reg", "tuong_quan", "baseline"],
+  5: ["standardization", "leakage", "train_val_test", "fit_transform"],
+  6: ["duong_cv", "chu_ky", "chia_ngau_nhien", "leakage"],
+  7: ["feature_sel", "pca", "cross_val", "leakage"],
+  8: ["train_val_test", "cau_hinh", "overfitting"],
+  9: ["loss_curve", "train_val_test", "overfitting"],
+  10: ["catboost", "vong_lap", "train_val_test", "overfitting"],
+  11: ["regularization", "l1_l2", "trong_so", "mse"],
+  12: ["cay", "catboost", "cau_hinh", "regularization"],
+  13: ["accuracy", "recall", "mat_can_bang", "f1"],
+  14: ["fp_fn", "recall", "precision"],
+  15: ["f1", "precision", "recall", "support", "trung_binh"],
+  16: ["phan_loai_hoi_quy", "mse", "thang_log", "nong_do"],
+  17: ["duong_cv", "dien_the_dong", "dien_cuc", "dac_trung"],
+  18: ["dien_cuc", "duong_cv", "oxy_khu"],
+  19: ["oxy_khu", "sua_nen", "dft_docking"],
+  20: ["cay", "catboost", "phi_tuyen", "dac_trung"]
+};
+
+// Hình minh họa cho từng thuật ngữ, khung 240 × 130. Màu lấy từ class CSS .art-* nên tự đổi theo Sáng/Tối.
+// Hậu tố class: a = ngọc, b = navy, m = xám, r = đỏ; "f" = tô, "l" = nét
+const TERM_ART = (() => {
+  const C = (x, y, cls = "fa", r = 5) => `<circle cx="${x}" cy="${y}" r="${r}" class="art-${cls}"/>`;
+  const B = (x, y, w, h, cls = "fa", rx = 3) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="art-${cls}"/>`;
+  const P = (d, cls = "la", extra = "") => `<path d="${d}" class="art-${cls}" ${extra}/>`;
+  const L = (x1, y1, x2, y2, cls = "lm") => P(`M${x1} ${y1}L${x2} ${y2}`, cls);
+  const T = (x, y, s, anchor = "middle", cls = "t") => `<text x="${x}" y="${y}" text-anchor="${anchor}" class="art-${cls}">${s}</text>`;
+  const dots = (list, cls, r) => list.map(([x, y]) => C(x, y, cls, r)).join("");
+  const arrow = (x1, y1, x2, y2, cls = "la") => {
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    const p = (d) => `${(x2 - 8 * Math.cos(a + d)).toFixed(1)} ${(y2 - 8 * Math.sin(a + d)).toFixed(1)}`;
+    return P(`M${x1} ${y1}L${x2} ${y2}M${p(0.5)}L${x2} ${y2}L${p(-0.5)}`, cls);
+  };
+  const axes = (x = 24, y = 104, w = 200, h = 92) => P(`M${x} ${y - h}V${y}H${x + w}`, "lm");
+  const CV = "M14 84C50 82 84 80 108 70C128 61 134 22 150 22C166 22 166 50 182 50C200 50 214 36 226 22C224 50 214 66 192 70C160 76 136 78 122 88C108 98 104 118 90 118C74 118 72 100 54 96C38 93 22 92 14 84Z";
+  const cv = (x, y, k, cls = "la") => `<g transform="translate(${x} ${y}) scale(${k})">${P(CV, cls)}</g>`;
+  const beaker = (x, y, w, h) => B(x + 2, y + h * 0.3, w - 4, h * 0.7 - 2, "fs", 4) + P(`M${x} ${y}V${y + h - 6}Q${x} ${y + h} ${x + 6} ${y + h}H${x + w - 6}Q${x + w} ${y + h} ${x + w} ${y + h - 6}V${y}`, "lm");
+  const row = (n, x, y, gap, fn) => Array.from({ length: n }, (_, i) => fn(x + i * gap, y, i)).join("");
+  const WIGGLE = "M20 90C30 20 44 20 54 62S78 110 90 50S112 20 124 66";
+
+  return {
+    dac_trung: row(4, 40, 14, 42, (x, y, c) => row(4, 0, 0, 1, (_, __, r) => B(x, y + r * 22, 38, 18, c === 1 ? "fa" : r ? "fs" : "fm"))) + T(120, 122, "1 dòng = 1 mẫu, 1 cột = 1 đặc trưng"),
+    nhan: row(3, 28, 18, 68, (x, y, i) => P(`M${x} ${y + 18}L${x + 24} ${y}L${x + 48} ${y + 18}V${y + 78}H${x}Z`, "box") + B(x + 5, y + 36, 38, 22, i === 1 ? "fr" : "fa") + T(x + 24, y + 51, i === 1 ? "nhiễm" : "sạch", "middle", "on")) + T(120, 122, "nhãn dán sẵn trên từng mẫu"),
+    mo_hinh: cv(2, 30, 0.27, "lt") + arrow(70, 50, 88, 50, "lm") + B(94, 26, 66, 48, "fa", 8) + T(127, 54, "mô hình", "middle", "on") + arrow(166, 50, 184, 50, "lm") + T(212, 54, "“sạch”") + T(33, 100, "số liệu") + T(212, 100, "dự đoán"),
+    supervised: dots([[24, 30], [38, 48], [22, 62], [46, 26]], "fa", 6) + dots([[78, 58], [92, 76], [72, 82], [94, 50]], "fb", 6) + L(30, 94, 90, 18, "ld") + L(120, 12, 120, 100) + dots([[152, 32], [166, 46], [148, 50], [198, 70], [212, 82], [196, 88]], "fm", 6) + `<circle cx="156" cy="43" r="23" class="art-ld"/><circle cx="202" cy="80" r="23" class="art-ld"/>` + T(58, 122, "có đáp án") + T(180, 122, "tự tìm nhóm"),
+    phan_loai_hoi_quy: dots([[24, 30], [40, 42], [26, 56], [48, 24]], "fa", 6) + dots([[74, 62], [92, 78], [72, 86], [94, 54]], "fb", 6) + L(26, 92, 92, 20, "lm") + L(120, 12, 120, 100) + P("M138 14V96H226", "lm") + L(144, 88, 220, 24, "la") + dots([[154, 72], [170, 74], [184, 48], [202, 46]], "fb", 5) + T(58, 122, "chọn tên nhóm") + T(180, 122, "đoán con số"),
+    linear_reg: axes() + L(34, 92, 212, 24, "la") + dots([[48, 78], [74, 86], [96, 60], [120, 68], [146, 42], [172, 48], [196, 24]], "fb") + T(124, 122, "diện tích nhà") + T(34, 20, "giá", "start"),
+    logistic_reg: axes(40, 104, 184) + L(40, 58, 220, 58, "ld") + P("M44 100C110 100 112 82 130 58S152 18 220 16", "la") + T(34, 20, "1", "end") + T(34, 62, "0.5", "end") + T(34, 106, "0", "end") + T(132, 122, "tổng điểm → xác suất"),
+    knn: `<circle cx="112" cy="62" r="42" class="art-ld"/>` + dots([[90, 44], [122, 34], [136, 70], [102, 90]], "fa", 6) + C(84, 74, "fb", 6) + dots([[34, 30], [50, 88], [24, 62]], "fb", 6) + dots([[186, 28], [206, 66], [180, 92]], "fa", 6) + C(112, 62, "fr", 9) + T(112, 66, "?", "middle", "on") + T(120, 122, "5 điểm gần nhất: 4 ngọc, 1 lam"),
+    pca: dots([[50, 88], [68, 70], [74, 88], [88, 66], [98, 78], [106, 52], [118, 68], [130, 46], [140, 60], [150, 36], [164, 48], [176, 26], [186, 38], [84, 80], [128, 58]], "fm") + arrow(40, 94, 200, 20, "la") + arrow(120, 57, 107, 29, "lb") + T(206, 20, "PC1", "start") + T(98, 22, "PC2", "end") + T(120, 122, "PC1: hướng dữ liệu trải rộng nhất"),
+    giam_chieu: row(18, 14, 0, 6, (x, _, i) => B(x, 40 + 14 * Math.sin(i / 2.2), 4, 56 - 14 * Math.sin(i / 2.2), "fm", 1)) + arrow(130, 66, 160, 66) + row(3, 176, 0, 16, (x, _, i) => B(x, 34 + i * 18, 12, 62 - i * 18, "fa")) + T(66, 122, "1040 cột") + T(198, 122, "vài chục cột"),
+    tuong_quan: axes() + P("M30 84C60 84 66 30 100 30S140 80 168 74S200 40 216 34", "la") + P("M30 92C60 92 66 40 100 40S140 90 168 84S200 50 216 44", "lb") + T(124, 122, "hai cột lên xuống cùng nhau"),
+    baseline: axes() + B(64, 52, 40, 52, "fm") + B(146, 30, 40, 74, "fa") + L(28, 52, 222, 52, "ld") + T(84, 122, "mốc: KNN") + T(166, 122, "CatBoost") + T(166, 24, "tốt hơn mốc"),
+    mse: axes() + L(34, 88, 216, 34, "la") + B(62, 58, 22, 22, "sq", 0) + C(62, 58, "fb") + B(110, 65, 9, 9, "sq", 0) + C(110, 74, "fb") + B(164, 14, 35, 35, "sq", 0) + C(164, 14, "fb") + T(124, 122, "ô vuông càng to = sai càng nặng"),
+    ngoai_lai: axes() + dots([[46, 84], [62, 76], [76, 86], [90, 74], [104, 82], [120, 72], [136, 82], [152, 74]], "fa") + C(192, 24, "fr", 7) + `<circle cx="192" cy="24" r="14" class="art-ldr"/>` + T(170, 28, "điểm lạ", "end"),
+    phi_tuyen: P("M20 12V100H108", "lm") + L(26, 92, 102, 22, "la") + P("M134 12V100H222", "lm") + P("M140 92C160 10 190 10 216 92", "lb") + T(64, 122, "tuyến tính") + T(178, 122, "phi tuyến"),
+    huan_luyen: axes() + row(6, 36, 0, 30, (x, _, i) => { const h = [84, 60, 42, 30, 22, 18][i]; return B(x, 104 - h, 20, h, i === 5 ? "fa" : "fm"); }) + T(124, 122, "học càng lâu, sai số càng giảm"),
+    trong_so: P("M60 24L176 58", "la", 'style="stroke-width:9"') + P("M60 60L176 60", "la", 'style="stroke-width:4"') + P("M60 96L176 62", "la", 'style="stroke-width:1"') + dots([[56, 24], [56, 60], [56, 96]], "fb", 10) + C(182, 60, "fa", 15) + T(120, 122, "nét dày = ảnh hưởng mạnh"),
+    cau_hinh: [["depth", 128], ["learning_rate", 156], ["λ", 200]].map(([n, x], i) => { const y = 28 + i * 34; return T(98, y + 4, n, "end") + L(112, y, 224, y) + C(x, y, "fa", 8); }).join("") + T(120, 126, "người dùng tự chỉnh"),
+    train_val_test: B(14, 34, 126, 40, "fa") + B(143, 34, 40, 40, "fb") + B(186, 34, 40, 40, "fm") + T(77, 59, "Train", "middle", "on") + T(163, 59, "Val", "middle", "on") + T(206, 59, "Test") + T(77, 98, "học") + T(163, 98, "thi thử") + T(207, 98, "thi thật"),
+    leakage: B(18, 40, 76, 48, "fa", 8) + B(146, 40, 76, 48, "fm", 8) + T(56, 68, "Train", "middle", "on") + T(184, 68, "Test") + P("M184 36C170 6 76 6 60 32", "ldr") + P("M69 29L60 34L59 23", "lr") + T(120, 122, "thông tin Test lọt vào lúc học"),
+    standardization: P("M10 96H100M140 96H230", "lm") + P("M14 94C24 94 24 30 30 30S36 94 46 94", "la") + P("M40 94C62 94 62 58 74 58S86 94 98 94", "lb") + arrow(108, 66, 132, 66, "lm") + P("M150 94C172 94 172 38 185 38S198 94 220 94", "la") + P("M150 94C174 94 174 42 185 42S196 94 220 94", "lb") + T(55, 122, "lệch thang") + T(185, 122, "cùng thang"),
+    fit_transform: [["70", 24], ["50", 54], ["30", 84]].map(([n, y], i) => B(16, y - 12, 44, 24, "fs") + T(38, y + 5, n) + B(180, y - 12, 44, 24, "fa") + T(202, y + 5, ["20", "0", "−20"][i], "middle", "on")).join("") + B(88, 36, 64, 36, "fb", 8) + T(120, 59, "− 50", "middle", "on") + arrow(64, 54, 84, 54, "lm") + arrow(156, 54, 176, 54, "lm") + T(120, 26, "fit: TB = 50") + T(120, 122, "transform: trừ 50 cho mọi số"),
+    chu_ky: cv(34, 6, 0.72, "la") + cv(37, 10, 0.72, "lb") + cv(31, 2, 0.72, "lm") + T(120, 122, "3 lần quét gần như trùng nhau"),
+    chia_ngau_nhien: row(10, 14, 20, 21.5, (x, y, i) => B(x, y, 18, 18, "fm")) + arrow(120, 44, 120, 60, "lm") + row(8, 14, 68, 21.5, (x, y) => B(x, y, 18, 18, "fa")) + row(2, 192, 68, 21.5, (x, y) => B(x, y, 18, 18, "fb")) + T(98, 110, "80% Train") + T(210, 110, "Test"),
+    cross_val: row(5, 0, 8, 1, (_, y, r) => T(46, y + 13 + r * 19, "Lần " + (r + 1), "end") + row(5, 54, y + r * 19, 34, (x, yy, c) => B(x, yy, 31, 16, c === r ? "fb" : "fa"))) + B(62, 111, 11, 11, "fa") + T(78, 121, "học", "start") + B(130, 111, 11, 11, "fb") + T(146, 121, "kiểm tra", "start"),
+    feature_sel: axes() + row(12, 30, 0, 16, (x, _, i) => { const h = [20, 34, 74, 28, 18, 82, 66, 24, 30, 58, 20, 26][i]; return B(x, 104 - h, 11, h, h > 50 ? "fa" : "fs"); }) + T(124, 122, "giữ cột ngọc, bỏ phần còn lại"),
+    loss_curve: axes() + P("M30 18C54 76 90 88 216 94", "la") + P("M30 14C54 58 90 68 216 72", "lb") + T(216, 64, "Validation", "end") + T(216, 89, "Train", "end") + T(34, 122, "loss theo số vòng học", "start"),
+    overfitting: axes(16, 104, 212) + P("M24 88C36 88 36 50 48 50C60 50 60 82 72 82C85 82 85 44 98 44C111 44 111 66 124 66C137 66 137 30 150 30C164 30 164 54 178 54C193 54 193 20 208 20", "lr") + L(24, 82, 212, 30, "ld") + dots([[24, 88], [48, 50], [72, 82], [98, 44], [124, 66], [150, 30], [178, 54], [208, 20]], "fb") + T(122, 122, "đường đỏ uốn theo cả nhiễu"),
+    vong_lap: row(3, 36, 30, 72, (x, y, i) => L(x, y, x - 16, y + 34) + L(x, y, x + 16, y + 34) + C(x, y, "fa", 8) + B(x - 25, y + 32, 18, 14, "fb") + B(x + 7, y + 32, 18, 14, "fb") + (i ? T(x - 36, y + 26, "+", "middle", "big") : "")) + T(216, 56, "…", "middle", "big") + T(120, 116, "mỗi vòng thêm một cây"),
+    regularization: `<g transform="translate(-8 0) scale(.8 .9)">${P(WIGGLE, "lr")}</g>` + arrow(106, 54, 134, 54, "lm") + P("M148 82C170 34 200 34 224 62", "la") + T(52, 122, "quá phức tạp") + T(186, 122, "đơn giản hơn"),
+    l1_l2: L(14, 56, 106, 56) + L(60, 10, 60, 102) + P("M60 20L96 56L60 92L24 56Z", "la") + L(134, 56, 226, 56) + L(180, 10, 180, 102) + `<circle cx="180" cy="56" r="36" class="art-lb"/>` + T(60, 122, "L1: |3| + |−4|") + T(180, 122, "L2: 3² + 4²"),
+    cay: L(120, 22, 66, 58) + L(120, 22, 174, 58) + L(66, 58, 36, 96) + L(66, 58, 96, 96) + C(120, 22, "fa", 12) + T(120, 26, "?", "middle", "on") + C(66, 58, "fa", 12) + T(66, 62, "?", "middle", "on") + B(150, 48, 50, 22, "fb") + T(175, 63, "sạch", "middle", "on") + B(10, 92, 50, 22, "fr") + T(35, 107, "nhiễm", "middle", "on") + B(74, 92, 50, 22, "fb") + T(99, 107, "sạch", "middle", "on") + T(80, 34, "có", "end") + T(158, 34, "không", "start"),
+    catboost: axes() + row(4, 40, 0, 46, (x, _, i) => { const h = [82, 48, 26, 12][i]; return B(x, 104 - h, 30, h, i === 3 ? "fa" : "fm") + T(x + 15, 120, "Cây " + (i + 1)); }) + T(220, 22, "lỗi còn lại", "end"),
+    mat_can_bang: row(4, 0, 18, 1, (_, y, r) => row(10, 30, y + r * 22, 20, (x, yy, c) => C(x, yy, r === 2 && c === 6 ? "fr" : "fm", 7))) + T(120, 118, "39 mẫu xám, chỉ 1 mẫu đỏ"),
+    accuracy: row(2, 0, 34, 1, (_, y, r) => row(5, 56, y + r * 36, 32, (x, yy, c) => C(x, yy, r * 5 + c === 7 ? "fr" : "fa", 12) + T(x, yy + 5, r * 5 + c === 7 ? "✕" : "✓", "middle", "on"))) + T(120, 116, "đúng 9 trên 10 = 90%"),
+    recall: row(11, 20, 48, 20, (x, y, i) => i < 8 ? C(x, y, "fa", 8) : `<circle cx="${x}" cy="${y}" r="7" class="art-ldr"/>`) + T(90, 82, "tìm được 8") + T(200, 82, "sót 3") + T(120, 116, "recall = 8 / 11 ≈ 73%"),
+    precision: row(10, 30, 48, 20, (x, y, i) => P(`M${x - 7} ${y + 6}C${x - 4} ${y} ${x - 6} ${y - 9} ${x} ${y - 9}S${x + 4} ${y} ${x + 7} ${y + 6}Z`, i < 9 ? "fa" : "fr") + C(x, y + 9, i < 9 ? "fa" : "fr", 2)) + T(110, 82, "báo đúng 9") + T(210, 82, "sai 1") + T(120, 116, "precision = 9 / 10 = 90%"),
+    fp_fn: T(122, 16, "báo có") + T(194, 16, "báo không") + T(76, 46, "thật có", "end") + T(76, 88, "thật không", "end") + B(88, 24, 68, 36, "fa") + B(160, 24, 68, 36, "fr") + B(88, 64, 68, 36, "fr") + B(160, 64, 68, 36, "fa") + T(122, 47, "đúng", "middle", "on") + T(194, 47, "FN", "middle", "on") + T(122, 87, "FP", "middle", "on") + T(194, 87, "đúng", "middle", "on") + T(120, 122, "hai ô đỏ là hai kiểu sai"),
+    f1: [["Precision", 120, "100%", "fb"], ["Recall", 12, "10%", "fb"], ["F1", 21.8, "18%", "fa"]].map(([n, w, v, cls], i) => { const y = 14 + i * 32; return T(66, y + 15, n, "end") + B(74, y, w, 22, cls) + T(74 + w + 6, y + 15, v, "start"); }).join("") + T(120, 122, "một bên thấp kéo F1 xuống"),
+    support: axes() + [[60, 40, "lớp A"], [124, 25, "lớp B"], [188, 8, "lớp C"]].map(([x, n, t]) => B(x - 18, 104 - n * 1.8, 36, n * 1.8, n === 8 ? "fr" : "fa") + T(x, 98 - n * 1.8, String(n)) + T(x, 122, t)).join(""),
+    trung_binh: T(46, 38, "thường", "end") + B(54, 20, 30, 28, "fa") + T(69, 39, "10", "middle", "on") + B(88, 20, 30, 28, "fb") + T(103, 39, "4", "middle", "on") + T(196, 39, "= 7", "start") + T(46, 84, "hệ số", "end") + B(54, 66, 30, 28, "fa") + T(69, 85, "10", "middle", "on") + row(3, 88, 66, 34, (x, y) => B(x, y, 30, 28, "fb") + T(x + 15, y + 19, "4", "middle", "on")) + T(196, 85, "= 5.5", "start") + T(120, 122, "điểm 4 hệ số 3 nên tính 3 lần"),
+    thang_log: T(16, 16, "thang thường", "start") + L(20, 36, 220, 36) + dots([[20, 36], [22, 36], [216, 36]], "fb", 6) + T(16, 72, "thang log", "start") + L(20, 90, 220, 90) + dots([[36, 90], [120, 90], [204, 90]], "fa", 6) + T(36, 112, "10⁻¹⁰") + T(120, 112, "10⁻⁸") + T(204, 112, "10⁻⁶"),
+    nong_do: beaker(30, 14, 68, 86) + dots([[52, 62], [78, 82]], "fa") + beaker(142, 14, 68, 86) + dots([[154, 50], [170, 46], [188, 52], [200, 60], [156, 68], [174, 64], [190, 72], [160, 86], [178, 84], [198, 88]], "fa") + T(64, 122, "loãng") + T(176, 122, "đặc"),
+    dien_the_dong: B(24, 26, 58, 66, "fs", 0) + P("M24 12V92H82V84M82 68V12", "lm") + B(80, 69, 76, 14, "fs", 0) + P("M82 68H160M82 84H160", "lm") + arrow(94, 76, 150, 76, "la") + arrow(12, 28, 12, 90, "lb") + T(96, 40, "mực nước = điện thế", "start") + T(120, 116, "nước chảy = dòng điện"),
+    dien_cuc: beaker(62, 24, 116, 80) + B(108, 8, 24, 76, "fm", 2) + arrow(152, 66, 136, 66, "la") + T(157, 70, "e⁻", "start") + arrow(104, 84, 86, 84, "la") + T(82, 88, "e⁻", "end") + T(120, 122, "nơi electron ra vào"),
+    duong_cv: axes(24, 104, 204, 96) + cv(26, 2, 0.8) + P("M103 55L112.4 58L107 66", "la") + P("M187 52L179.6 58L188 63", "la") + T(226, 122, "điện thế →", "end") + T(30, 16, "tín hiệu", "start"),
+    oxy_khu: cv(22, 6, 0.8) + C(142, 24, "fr", 5) + C(94, 100, "fb", 5) + T(132, 18, "đỉnh oxy hóa", "end") + T(106, 116, "đỉnh khử", "start"),
+    dft_docking: P("M130 14H212Q222 14 222 24V92Q222 102 212 102H130V76L156 58L130 40Z", "fs") + P("M130 40L156 58L130 76", "lm") + P("M88 40L114 58L88 76H44V40Z", "fa") + arrow(24, 90, 92, 90, "lm") + T(120, 122, "phân tử khớp vào khe như chìa vào ổ"),
+    sua_nen: dots([[24, 24], [48, 44], [30, 70], [58, 90], [78, 22], [88, 62], [104, 92], [112, 34], [150, 22], [170, 86], [184, 44], [204, 78], [216, 28], [140, 90], [66, 62], [200, 98]], "fm", 8) + C(140, 58, "fa", 8) + `<circle cx="140" cy="58" r="16" class="art-ldr"/>` + T(120, 124, "chất cần tìm lẫn giữa nhiều thứ khác")
+  };
+})();
+
+const RUBRIC_DATA = [
+  {
+    id: "data_processing",
+    name: "Xử lý dữ liệu",
+    enName: "Data Processing & Leakage Control",
+    levels: {
+      1: "Mới biết đọc file CSV/NumPy cơ bản, chưa kiểm tra nhiễu, mất cân bằng lớp hay cấu trúc chu kỳ CV.",
+      2: "Biết làm sạch NaN, kiểm tra phân bố lớp và chuẩn hóa dữ liệu, nhưng đôi khi còn fit scaler trước khi chia Train/Test.",
+      3: "Dùng thành thạo sklearn Pipeline để chống rò rỉ tiền xử lý, hiểu Stratified split và kiểm tra ngoại lai đường cong CV.",
+      4: "Phát hiện và xử lý chủ động Group Data Leakage (tách theo mẫu đo gốc/chu kỳ), biến đổi log nồng độ và quản lý dữ liệu tái lập.",
+      5: "Thiết kế quy trình tiền xử lý tín hiệu điện hóa chuẩn công bố (baseline correction, trích xuất đặc trưng vật lý + kiểm thử tự động)."
+    }
+  },
+  {
+    id: "modeling",
+    name: "Mô hình hóa",
+    enName: "Modeling, Tuning & Regularization",
+    levels: {
+      1: "Chỉ chạy thử mô hình mặc định (fit/predict) theo code mẫu, chưa rõ tham số và siêu tham số.",
+      2: "Chạy được nhiều baseline (LogReg, SVM, RF) và biết dùng GridSearchCV cơ bản.",
+      3: "Hiểu rõ Bias–Variance, Overfitting/Underfitting; biết điều chỉnh depth, learning_rate, L1/L2 và Early Stopping trong CatBoost.",
+      4: "Thiết kế thực nghiệm đối chứng công bằng (K-Fold/Nested CV, seed cố định, so sánh đa mô hình kèm Mean ± Std).",
+      5: "Thành thạo tối ưu hóa có hệ thống, phân tích bản chất thuật toán (CatBoost/XGBoost/PCA/Ridge) và tùy biến hàm mất mát phù hợp bài toán."
+    }
+  },
+  {
+    id: "visualization",
+    name: "Trực quan hóa học thuật",
+    enName: "Academic Visualization",
+    levels: {
+      1: "Chỉ vẽ biểu đồ mặc định của matplotlib, thiếu nhãn trục, đơn vị (E/V, I/A) hoặc bị chồng chữ.",
+      2: "Vẽ được Confusion Matrix, ROC cơ bản và đường cong CV cho từng mẫu riêng lẻ.",
+      3: "Vẽ rõ ràng biểu đồ đối chứng (CV trung bình ± SD, Learning Curve, Normalized Confusion Matrix, Actual vs Predicted).",
+      4: "Trình bày biểu đồ sạch chuẩn bài báo khoa học (bảng màu thân thiện người mù màu, 300 DPI/SVG, thông điệp nhất quán).",
+      5: "Kết hợp trực quan hóa diễn giải mô hình (Feature Importance ánh xạ lên trục điện thế E/V) kể trọn câu chuyện khoa học."
+    }
+  },
+  {
+    id: "critique",
+    name: "Phản biện",
+    enName: "Critical Thinking & Scientific Rigor",
+    levels: {
+      1: "Tin hoàn toàn vào con số Accuracy cao mà chưa đặt câu hỏi về dữ liệu hay cách chia tập.",
+      2: "Biết nghi ngờ Accuracy khi dữ liệu mất cân bằng và xem thêm Precision/Recall/F1.",
+      3: "Phát hiện được điểm yếu trong pipeline (như thiếu stratify, rò rỉ chu kỳ đo hoặc lỗi scoring trong code cũ).",
+      4: "Đặt kết quả ML trong bối cảnh thực tế ngành sữa (chi phí FN vs FP, ngưỡng MRL, trôi điện thế do ion kim loại) và nêu rõ giới hạn.",
+      5: "Phản biện toàn diện như reviewer tạp chí khoa học: kiểm chứng giả thuyết, thiết kế thí nghiệm đối chứng phản bác và đề xuất hướng cải tiến khả thi."
+    }
+  }
+];
+
+const DEFAULT_ERROR_LOGS = [
+  {
+    id: "err_seed_1",
+    title: "Rủi ro Group Data Leakage khi tách ngẫu nhiên các chu kỳ CV lặp",
+    category: "Dữ liệu",
+    milestone: "Mốc 1: Khám phá CV",
+    detail: "Triệu chứng: Accuracy trên tập Test tăng rất cao nhưng không ổn định trên mẫu sữa mới.\nNguyên nhân: Một mẫu sữa đo nhiều chu kỳ liên tiếp (cycle 1, 2, 3) rất giống nhau bị chia vào cả Train và Test.\nKhắc phục: Gắn ID mẫu vật lý và dùng GroupKFold / GroupShuffleSplit để đối chứng.",
+    createdAt: "Mẫu tham khảo từ 02_data"
+  },
+  {
+    id: "err_seed_2",
+    title: "Accuracy 98.34% che giấu Recall lớp milk chỉ đạt 72.73%",
+    category: "Thống kê",
+    milestone: "Mốc 2: Mô hình nền",
+    detail: "Triệu chứng: Báo cáo binary của IviumData_old có Accuracy 98.34% nhưng 3/11 mẫu sữa sạch bị báo nhầm nhiễm kháng sinh.\nNguyên nhân: Tập Test mất cân bằng nặng (170 antibiotic vs 11 milk).\nKhắc phục: Luôn báo cáo Macro-F1, Recall từng lớp, PR-AUC và dùng stratify=y khi chia tập.",
+    createdAt: "Mẫu tham khảo từ 02_data"
+  },
+  {
+    id: "err_seed_3",
+    title: "Truyền nhầm scoring='accuracy' cho XGBRegressor trong GridSearchCV",
+    category: "Code",
+    milestone: "Mốc 3: CatBoost",
+    detail: "Triệu chứng: Lỗi đánh giá hoặc chọn sai tham số khi chạy hồi quy nồng độ trong start.py (dòng 185).\nNguyên nhân: Copy-paste dòng GridSearchCV từ bài toán phân lớp sang bài toán hồi quy.\nKhắc phục: Dùng scoring='neg_mean_absolute_error' hoặc 'r2' (và đánh giá trên thang log nồng độ).",
+    createdAt: "Mẫu tham khảo từ 02_data"
+  }
+];
+
+// === APP LOGIC ===
+(function () {
+  const STORAGE_KEY = "ml_milk_research_study_hub_v1";
+
+  function createDefaultState() {
+    return {
+      version: 1,
+      activeTab: "roadmap",
+      theme: "light",
+      checklist: {},       // { itemId: true/false }
+      quiz: {
+        answers: {},       // { questionId: selectedOptionIndex }
+        currentIndex: 0,
+        topicFilter: "Tất cả",
+        showSummary: false
+      },
+      rubric: {
+        scores: {
+          data_processing: 2,
+          modeling: 2,
+          visualization: 2,
+          critique: 2
+        },
+        notes: {
+          data_processing: "",
+          modeling: "",
+          visualization: "",
+          critique: ""
+        }
+      },
+      errors: DEFAULT_ERROR_LOGS.slice(),
+      errorFilter: "Tất cả",
+      errorSearch: "",
+      updatedAt: new Date().toISOString()
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return createDefaultState();
+      const parsed = JSON.parse(raw);
+      const def = createDefaultState();
+      return {
+        ...def,
+        ...parsed,
+        checklist: { ...def.checklist, ...(parsed.checklist || {}) },
+        quiz: {
+          ...def.quiz,
+          ...(parsed.quiz || {}),
+          answers: { ...(parsed.quiz && parsed.quiz.answers ? parsed.quiz.answers : {}) }
+        },
+        rubric: {
+          scores: { ...def.rubric.scores, ...(parsed.rubric && parsed.rubric.scores ? parsed.rubric.scores : {}) },
+          notes: { ...def.rubric.notes, ...(parsed.rubric && parsed.rubric.notes ? parsed.rubric.notes : {}) }
+        },
+        errors: Array.isArray(parsed.errors) ? parsed.errors : def.errors
+      };
+    } catch (err) {
+      console.error("Không thể đọc localStorage, khởi tạo trạng thái mặc định:", err);
+      return createDefaultState();
+    }
+  }
+
+  let state = loadState();
+  let toastTimer = null;
+
+  function saveState(silent) {
+    state.updatedAt = new Date().toISOString();
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const badge = document.getElementById("saveStatus");
+      if (badge) {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        badge.innerHTML = `<span class="save-dot"></span> Đã lưu lúc ${hh}:${mm}`;
+      }
+    } catch (err) {
+      console.error("Lỗi lưu localStorage:", err);
+      showToast("Cảnh báo: Không thể lưu vào localStorage!");
+    }
+    if (!silent) updateKPIs();
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  // --- Theme ---
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme === "dark" ? "dark" : "light");
+    document.getElementById("themeLabel").textContent = state.theme === "dark" ? "Nền sáng" : "Nền tối";
+  }
+
+  // --- Tabs ---
+  function setActiveTab(tabId) {
+    state.activeTab = tabId;
+    document.body.dataset.tab = tabId;
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      const isMatch = btn.dataset.tab === tabId;
+      btn.classList.toggle("active", isMatch);
+      btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+    });
+    document.querySelectorAll(".tab-panel").forEach((panel) => {
+      panel.classList.toggle("active", panel.id === `tab-${tabId}`);
+    });
+    saveState(true);
+  }
+
+  // --- KPIs & Pills ---
+  function getRoadmapStats() {
+    let total = 0;
+    let done = 0;
+    ROADMAP_DATA.forEach((m) => {
+      m.items.forEach((it) => {
+        total += 1;
+        if (state.checklist[it.id]) done += 1;
+      });
+    });
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    return { done, total, pct };
+  }
+
+  function getQuizStats() {
+    const total = QUIZ_DATA.length;
+    let answered = 0;
+    let correct = 0;
+    QUIZ_DATA.forEach((q) => {
+      const ans = state.quiz.answers[q.id];
+      if (ans !== undefined && ans !== null) {
+        answered += 1;
+        if (ans === q.answer) correct += 1;
+      }
+    });
+    return { total, answered, correct };
+  }
+
+  function getRubricAvg() {
+    const vals = RUBRIC_DATA.map((s) => Number(state.rubric.scores[s.id] || 1));
+    const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+    let label = "Khởi đầu";
+    if (avg >= 4.5) label = "Chuyên gia độc lập";
+    else if (avg >= 3.75) label = "Sẵn sàng công bố";
+    else if (avg >= 2.75) label = "Vững nền tảng";
+    else if (avg >= 1.75) label = "Đang phát triển";
+    return { avg, label };
+  }
+
+  function updateKPIs() {
+    const rm = getRoadmapStats();
+    const qz = getQuizStats();
+    const rb = getRubricAvg();
+    const errCount = state.errors.length;
+
+    document.getElementById("kpiRoadmap").textContent = `${rm.pct}%`;
+    document.getElementById("kpiRoadmapSub").textContent = `${rm.done} / ${rm.total} mục hoàn thành`;
+    document.getElementById("pillRoadmap").textContent = `${rm.pct}%`;
+
+    document.getElementById("kpiQuiz").textContent = `${qz.correct} / ${qz.total}`;
+    document.getElementById("kpiQuizSub").textContent =
+      qz.answered === 0 ? "Chưa trả lời câu nào" : `Đã làm ${qz.answered}/${qz.total} câu (${Math.round((qz.correct / qz.answered) * 100)}% đúng)`;
+    document.getElementById("pillQuiz").textContent = `${qz.answered}/${qz.total}`;
+
+    document.getElementById("kpiRubric").textContent = `${rb.avg.toFixed(1)} / 5`;
+    document.getElementById("kpiRubricSub").textContent = rb.label;
+    document.getElementById("pillRubric").textContent = rb.avg.toFixed(1);
+
+    document.getElementById("kpiErrors").textContent = String(errCount);
+    document.getElementById("kpiErrorsSub").textContent =
+      errCount === 0 ? "Chưa có ghi nhận lỗi" : "Ghi nhận để không lặp lại";
+    document.getElementById("pillErrors").textContent = String(errCount);
+  }
+
+  // --- TAB 1: ROADMAP RENDER ---
+  // Các mục đang mở giải thích: chỉ giữ trong phiên, không ghi vào state/localStorage
+  const openDetails = new Set();
+  const isMilestoneOpen = (m) => m.items.every((it) => openDetails.has(it.id));
+
+  function renderRoadmap() {
+    const rm = getRoadmapStats();
+    document.getElementById("overallProgressPct").textContent = `${rm.pct}%`;
+    document.getElementById("overallProgressBar").style.width = `${rm.pct}%`;
+    document.getElementById("cvTrace").style.strokeDasharray = `${rm.pct} 100`;
+
+    const stepperEl = document.getElementById("milestoneStepper");
+    const containerEl = document.getElementById("milestonesContainer");
+
+    stepperEl.innerHTML = ROADMAP_DATA.map((m) => {
+      const mTotal = m.items.length;
+      const mDone = m.items.filter((it) => Boolean(state.checklist[it.id])).length;
+      const mPct = Math.round((mDone / mTotal) * 100);
+      return `
+        <button type="button" class="stepper-node ${mDone === mTotal ? "done" : ""}" data-jump="milestone-${escapeHtml(m.id)}">
+          <span class="stepper-node-title">Mốc ${m.number}: ${escapeHtml(m.shortTitle)}</span>
+          <span class="stepper-node-meta">${mDone}/${mTotal} mục (${mPct}%)</span>
+        </button>
+      `;
+    }).join("");
+
+    containerEl.innerHTML = ROADMAP_DATA.map((m) => {
+      const mTotal = m.items.length;
+      const mDone = m.items.filter((it) => Boolean(state.checklist[it.id])).length;
+      const mPct = Math.round((mDone / mTotal) * 100);
+
+      const itemsHtml = m.items.map((it) => {
+        const checked = Boolean(state.checklist[it.id]);
+        return `
+          <li class="check-item ${checked ? "completed" : ""}">
+            <label class="check-label">
+              <input type="checkbox" data-check-id="${escapeHtml(it.id)}" ${checked ? "checked" : ""} />
+              <span class="check-title">${escapeHtml(it.title)}</span>
+            </label>
+            <span class="tag tag-plain">${escapeHtml(it.tag)}</span>
+            <button type="button" class="check-toggle" data-toggle-item="${escapeHtml(it.id)}" aria-expanded="${openDetails.has(it.id)}" aria-controls="detail-${escapeHtml(it.id)}" aria-label="Giải thích: ${escapeHtml(it.title)}" title="Xem giải thích">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" /></svg>
+            </button>
+            <p class="check-detail" id="detail-${escapeHtml(it.id)}" ${openDetails.has(it.id) ? "" : "hidden"}>${escapeHtml(it.detail)}</p>
+          </li>
+        `;
+      }).join("");
+
+      return `
+        <article class="milestone-card" id="milestone-${escapeHtml(m.id)}">
+          <div class="milestone-header">
+            <div>
+              <h3>${escapeHtml(m.title)}</h3>
+              <div class="milestone-sub" ${isMilestoneOpen(m) ? "" : "hidden"}>${escapeHtml(m.subtitle)}</div>
+              <button type="button" class="link-btn" data-toggle-milestone="${escapeHtml(m.id)}" aria-expanded="${isMilestoneOpen(m)}">${isMilestoneOpen(m) ? "Ẩn giải thích" : "Hiện giải thích"}</button>
+            </div>
+            <div class="milestone-progress-box">
+              <div class="milestone-progress-label">${mDone}/${mTotal} hoàn thành (${mPct}%)</div>
+              <div class="progress-track slim">
+                <div class="progress-fill" style="width:${mPct}%;"></div>
+              </div>
+            </div>
+          </div>
+          <ul class="checklist">${itemsHtml}</ul>
+        </article>
+      `;
+    }).join("");
+  }
+
+  // --- TAB 2: QUIZ RENDER ---
+  function getFilteredQuestions() {
+    if (state.quiz.topicFilter === "Tất cả") return QUIZ_DATA;
+    return QUIZ_DATA.filter((q) => q.topic === state.quiz.topicFilter);
+  }
+
+  // Vị trí hiển thị của đáp án đúng theo từng câu (0 = A … 3 = D), chia đều 5 câu mỗi chữ.
+  // Chỉ đổi thứ tự trên màn hình: state vẫn lưu chỉ số gốc trong QUIZ_DATA nên tiến độ cũ không bị lệch.
+  const ANSWER_SLOTS = [1, 3, 0, 2, 2, 0, 1, 3, 3, 1, 2, 0, 0, 2, 3, 1, 1, 0, 3, 2];
+
+  function getOptionOrder(q) {
+    const order = q.options.map((_, i) => i).filter((i) => i !== q.answer);
+    order.splice(ANSWER_SLOTS[(q.id - 1) % ANSWER_SLOTS.length], 0, q.answer);
+    return order;
+  }
+
+  // Thuật ngữ đang mở ở câu hiện tại: chỉ giữ trong phiên, không ghi vào state/localStorage
+  let openTerm = null;
+
+  function renderTerms(q) {
+    const keys = QUIZ_TERMS[q.id] || [];
+    if (!keys.length) return "";
+    const active = keys.includes(openTerm) ? GLOSSARY_DATA[openTerm] : null;
+    return `
+      <div class="q-terms">
+        <div class="q-terms-label">Từ nào chưa rõ? Bấm để xem</div>
+        <div class="filter-pills">
+          ${keys.map((key) => `<button type="button" class="term-btn" data-term="${key}" aria-expanded="${key === openTerm}">${escapeHtml(GLOSSARY_DATA[key].name)}</button>`).join("")}
+        </div>
+        ${active ? `
+          <div class="term-panel" role="status">
+            <div>
+              <p class="term-name">${escapeHtml(active.name)}</p>
+              <p>${escapeHtml(active.what)}</p>
+              <p><strong>Ví dụ:</strong> ${escapeHtml(active.ex)}</p>
+            </div>
+            ${TERM_ART[openTerm] ? `<svg class="term-art" viewBox="0 0 240 130" aria-hidden="true">${TERM_ART[openTerm]}</svg>` : ""}
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }
+
+  function renderQuiz() {
+    const topics = ["Tất cả", ...Array.from(new Set(QUIZ_DATA.map((q) => q.topic)))];
+    const filtersEl = document.getElementById("quizTopicFilters");
+    filtersEl.innerHTML = topics.map((t) => `
+      <button type="button" class="pill-btn ${state.quiz.topicFilter === t ? "active" : ""}" data-quiz-topic="${escapeHtml(t)}">
+        ${escapeHtml(t)}
+      </button>
+    `).join("");
+
+    const qStats = getQuizStats();
+    document.getElementById("quizScoreInline").textContent =
+      `Đúng: ${qStats.correct} / ${qStats.answered} đã làm (Tổng ${qStats.total} câu)`;
+
+    const filtered = getFilteredQuestions();
+    if (state.quiz.currentIndex >= filtered.length) {
+      state.quiz.currentIndex = Math.max(0, filtered.length - 1);
+    }
+
+    // Navigator Grid
+    const navGridEl = document.getElementById("quizNavGrid");
+    navGridEl.innerHTML = filtered.map((q, idx) => {
+      const userAns = state.quiz.answers[q.id];
+      let cls = "q-dot";
+      let status = "chưa trả lời";
+      if (idx === state.quiz.currentIndex) cls += " current";
+      if (userAns !== undefined) {
+        cls += userAns === q.answer ? " correct" : " wrong";
+        status = userAns === q.answer ? "đúng" : "sai";
+      }
+      return `<button type="button" class="${cls}" data-q-idx="${idx}" title="Câu ${q.id}: ${escapeHtml(q.topic)}" aria-label="Câu ${q.id}, ${status}"${idx === state.quiz.currentIndex ? ' aria-current="true"' : ""}>${q.id}</button>`;
+    }).join("");
+
+    // Current Question Stage
+    const stageEl = document.getElementById("quizStage");
+    const q = filtered[state.quiz.currentIndex];
+    if (!q) {
+      stageEl.innerHTML = `<div class="empty-state">Không có câu hỏi nào trong chủ đề này.</div>`;
+      return;
+    }
+
+    const userAns = state.quiz.answers[q.id];
+    const isAnswered = userAns !== undefined && userAns !== null;
+    const letters = ["A", "B", "C", "D"];
+
+    const optionOrder = getOptionOrder(q);
+    const optionsHtml = optionOrder.map((optIdx, slot) => {
+      const opt = q.options[optIdx];
+      let cls = "option-btn";
+      if (isAnswered) {
+        if (optIdx === q.answer) cls += " is-correct";
+        else if (optIdx === userAns && userAns !== q.answer) cls += " is-wrong";
+      }
+      return `
+        <button type="button" class="${cls}" data-q-id="${q.id}" data-opt-idx="${optIdx}" ${isAnswered ? "disabled" : ""}>
+          <span class="option-letter">${letters[slot]}</span>
+          <div>
+            <div class="option-text-vi">${escapeHtml(opt.vi)}</div>
+            <div class="option-text-en">${escapeHtml(opt.en)}</div>
+          </div>
+        </button>
+      `;
+    }).join("");
+
+    const explanationHtml = isAnswered ? `
+      <div class="explanation-box ${userAns === q.answer ? "correct" : "wrong"}">
+        <div class="explanation-head">
+          ${userAns === q.answer ? "Chính xác! (Correct)" : `Chưa chính xác — Đáp án đúng là ${letters[optionOrder.indexOf(q.answer)]} (Incorrect)`}
+        </div>
+        <div class="explanation-vi">${escapeHtml(q.explanation_vi)}</div>
+        <div class="explanation-en">${escapeHtml(q.explanation_en)}</div>
+        <div class="explanation-src">Nguồn tham chiếu: ${escapeHtml(q.source)}</div>
+      </div>
+    ` : "";
+
+    const isLast = state.quiz.currentIndex === filtered.length - 1;
+    stageEl.innerHTML = `
+      <div class="quiz-question-card">
+        <div class="q-meta">
+          <div class="q-tags">
+            <span class="tag tag-blue">Câu ${q.id} / ${QUIZ_DATA.length}</span>
+            <span class="tag tag-plain">${escapeHtml(q.topic)}</span>
+            <span class="tag tag-plain">${escapeHtml(q.difficulty)}</span>
+          </div>
+          <span class="q-position">
+            Hiển thị ${state.quiz.currentIndex + 1} / ${filtered.length} câu đang lọc
+          </span>
+        </div>
+
+        <div class="q-title-vi">${escapeHtml(q.question_vi)}</div>
+        <div class="q-title-en">${escapeHtml(q.question_en)}</div>
+
+        ${renderTerms(q)}
+
+        <div class="options-list">${optionsHtml}</div>
+        ${explanationHtml}
+
+        <div class="quiz-footer-nav">
+          <button type="button" class="btn" id="btnPrevQ" ${state.quiz.currentIndex === 0 ? "disabled" : ""}>← Câu trước</button>
+          ${isLast
+            ? `<button type="button" class="btn btn-primary" id="btnFinishQuiz">Tổng kết điểm</button>`
+            : `<button type="button" class="btn btn-primary" id="btnNextQ">Câu tiếp theo →</button>`
+          }
+        </div>
+      </div>
+    `;
+
+    // Summary block (auto-shown when all 20 answered or user clicks summary)
+    const summaryMount = document.getElementById("quizSummaryMount");
+    if (state.quiz.showSummary || qStats.answered === qStats.total) {
+      const pct = qStats.total ? Math.round((qStats.correct / qStats.total) * 100) : 0;
+      let verdict = "Cần ôn tập lại nền tảng và đọc kỹ phần giải thích các câu sai.";
+      if (pct >= 90) verdict = "Xuất sắc! Bạn nắm rất chắc nền tảng ML, chống Data Leakage và tín hiệu điện hóa CV.";
+      else if (pct >= 75) verdict = "Tốt! Bạn đã đủ nền tảng vững để tái lập bài báo và phản biện mô hình.";
+      else if (pct >= 55) verdict = "Khá! Hãy xem lại các chủ đề có tỷ lệ đúng thấp bên dưới trước khi chạy thực nghiệm.";
+
+      const byTopic = {};
+      QUIZ_DATA.forEach((item) => {
+        if (!byTopic[item.topic]) byTopic[item.topic] = { total: 0, correct: 0 };
+        byTopic[item.topic].total += 1;
+        if (state.quiz.answers[item.id] === item.answer) byTopic[item.topic].correct += 1;
+      });
+
+      const topicRowsHtml = Object.keys(byTopic).map((topic) => {
+        const t = byTopic[topic];
+        const tPct = Math.round((t.correct / t.total) * 100);
+        return `
+          <div class="summary-topic-row">
+            <span class="summary-topic-name">${escapeHtml(topic)}</span>
+            <div class="summary-bar-wrap">
+              <div class="progress-track slim">
+                <div class="progress-fill" style="width:${tPct}%;"></div>
+              </div>
+            </div>
+            <span class="summary-topic-score">${t.correct}/${t.total} (${tPct}%)</span>
+          </div>
+        `;
+      }).join("");
+
+      summaryMount.innerHTML = `
+        <div class="quiz-summary">
+          <div class="summary-head">
+            <h3>Tổng kết kết quả trắc nghiệm</h3>
+            <span class="tag tag-lg ${pct >= 75 ? "tag-green" : pct >= 55 ? "tag-amber" : "tag-red"}">
+              Điểm: ${qStats.correct} / ${qStats.total} (${pct}%)
+            </span>
+          </div>
+          <p class="summary-verdict">${escapeHtml(verdict)}</p>
+          <div>${topicRowsHtml}</div>
+        </div>
+      `;
+    } else {
+      summaryMount.innerHTML = "";
+    }
+  }
+
+  // --- TAB 3: RUBRIC & PURE SVG RADAR CHART ---
+  function renderRubricSliders() {
+    const container = document.getElementById("rubricSlidersContainer");
+    container.innerHTML = RUBRIC_DATA.map((skill) => {
+      const score = Number(state.rubric.scores[skill.id] || 1);
+      const note = state.rubric.notes[skill.id] || "";
+      return `
+        <div class="rubric-skill-item">
+          <div class="skill-top">
+            <div>
+              <div class="skill-name">${escapeHtml(skill.name)}</div>
+              <div class="skill-en">${escapeHtml(skill.enName)}</div>
+            </div>
+            <span class="skill-score-badge" id="badge-${skill.id}">${score} / 5</span>
+          </div>
+          <input
+            type="range"
+            min="1"
+            max="5"
+            step="1"
+            value="${score}"
+            class="skill-slider"
+            data-skill-id="${skill.id}"
+            aria-label="Điểm kỹ năng ${escapeHtml(skill.name)}"
+          />
+          <div class="slider-ticks">
+            <span>1 · Mới bắt đầu</span>
+            <span>3 · Vững</span>
+            <span>5 · Thành thạo</span>
+          </div>
+          <div class="skill-desc" id="desc-${skill.id}">
+            <strong>Mức ${score}:</strong> ${escapeHtml(skill.levels[score])}
+          </div>
+          <input
+            type="text"
+            class="skill-note-input"
+            data-skill-note="${skill.id}"
+            aria-label="Ghi chú minh chứng: ${escapeHtml(skill.name)}"
+            value="${escapeHtml(note)}"
+            placeholder="Ghi chú minh chứng cá nhân…"
+          />
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderRadarChart() {
+    const svg = document.getElementById("radarSvg");
+    const cx = 180;
+    const cy = 164;
+    const maxR = 116;
+    const levels = 5;
+    const count = RUBRIC_DATA.length;
+
+    // Góc bắt đầu ở đỉnh 12 giờ (-90 độ), đi theo chiều kim đồng hồ
+    function pointAt(index, value) {
+      const angle = -Math.PI / 2 + (index * 2 * Math.PI) / count;
+      const r = (value / levels) * maxR;
+      return {
+        x: cx + r * Math.cos(angle),
+        y: cy + r * Math.sin(angle),
+        angle
+      };
+    }
+
+    let svgParts = [];
+
+    // 1. Lưới đa giác đồng tâm (1..5)
+    for (let lv = levels; lv >= 1; lv--) {
+      const pts = RUBRIC_DATA.map((_, i) => {
+        const p = pointAt(i, lv);
+        return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+      }).join(" ");
+      svgParts.push(
+        `<polygon points="${pts}" class="radar-ring${lv % 2 === 0 ? " alt" : ""}" />`
+      );
+    }
+
+    // 2. Các trục tỏa từ tâm
+    RUBRIC_DATA.forEach((_, i) => {
+      const outer = pointAt(i, levels);
+      svgParts.push(
+        `<line x1="${cx}" y1="${cy}" x2="${outer.x.toFixed(1)}" y2="${outer.y.toFixed(1)}" class="radar-axis" />`
+      );
+    });
+
+    // 3. Đa giác mục tiêu (Mức 4/5)
+    const targetPts = RUBRIC_DATA.map((_, i) => {
+      const p = pointAt(i, 4);
+      return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+    }).join(" ");
+    svgParts.push(
+      `<polygon points="${targetPts}" class="radar-target" />`
+    );
+
+    // 4. Đa giác năng lực hiện tại
+    const userPoints = RUBRIC_DATA.map((skill, i) => pointAt(i, Number(state.rubric.scores[skill.id] || 1)));
+    const userPolyStr = userPoints.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+    svgParts.push(
+      `<polygon points="${userPolyStr}" class="radar-area" />`
+    );
+
+    // Nhãn số mức trên trục dọc
+    for (let lv = 1; lv <= levels; lv++) {
+      const lvY = cy - (lv / levels) * maxR;
+      svgParts.push(`<text x="${cx + 9}" y="${(lvY + 4).toFixed(1)}" class="radar-level">${lv}</text>`);
+    }
+
+    // 5. Các điểm đỉnh & nhãn kỹ năng
+    // Nhãn trái/phải nằm ở góc trống dưới đỉnh, neo vào mép khung để không bao giờ bị cắt
+    const labelPos = [
+      { x: cx, y: 16, anchor: "middle" },          // Trên: Xử lý dữ liệu
+      { x: 354, y: cy + 48, anchor: "end" },       // Phải: Mô hình hóa
+      { x: cx, y: cy + maxR + 24, anchor: "middle" }, // Dưới: Trực quan hóa học thuật
+      { x: 6, y: cy + 48, anchor: "start" }        // Trái: Phản biện
+    ];
+
+    RUBRIC_DATA.forEach((skill, i) => {
+      const val = Number(state.rubric.scores[skill.id] || 1);
+      const pt = userPoints[i];
+      svgParts.push(
+        `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="5.5" class="radar-dot" />`
+      );
+
+      const pos = labelPos[i];
+      svgParts.push(
+        `<text x="${pos.x}" y="${pos.y}" text-anchor="${pos.anchor}" class="radar-label">${escapeHtml(skill.name)}</text>`,
+        `<text x="${pos.x}" y="${pos.y + 18}" text-anchor="${pos.anchor}" class="radar-score">${val}/5</text>`
+      );
+    });
+
+    svg.innerHTML = svgParts.join("");
+
+    // Badge & gợi ý kỹ năng cần ưu tiên
+    const rb = getRubricAvg();
+    document.getElementById("rubricLevelBadge").textContent = `${rb.avg.toFixed(2)}/5 — ${rb.label}`;
+
+    let minScore = 6;
+    RUBRIC_DATA.forEach((s) => {
+      const sc = Number(state.rubric.scores[s.id] || 1);
+      if (sc < minScore) minScore = sc;
+    });
+    const weakest = RUBRIC_DATA.filter((s) => Number(state.rubric.scores[s.id] || 1) === minScore).map((s) => s.name);
+    const adviceEl = document.getElementById("rubricAdviceBox");
+    adviceEl.innerHTML =
+      minScore >= 4
+        ? `<strong>Nhận xét:</strong> Cả 4 trụ cột đều đã đạt từ mức 4/5 trở lên. Bạn đã sẵn sàng hoàn thiện báo cáo tái lập và mở rộng nghiên cứu độc lập!`
+        : `<strong>Trọng tâm tuần tới:</strong> Nhóm kỹ năng đang ở mức thấp nhất (${minScore}/5) là <strong>${escapeHtml(weakest.join(", "))}</strong>. Hãy ưu tiên hoàn thành các mục tương ứng trong Tab Lộ trình để kéo đều 4 đỉnh biểu đồ.`;
+  }
+
+  // --- TAB 4: ERROR LOG RENDER ---
+  function renderErrorLog() {
+    const categories = ["Tất cả", "Code", "Thống kê", "Dữ liệu"];
+    const counts = { "Tất cả": state.errors.length, "Code": 0, "Thống kê": 0, "Dữ liệu": 0 };
+    state.errors.forEach((e) => {
+      if (counts[e.category] !== undefined) counts[e.category] += 1;
+    });
+
+    const filterPillsEl = document.getElementById("errorFilterPills");
+    filterPillsEl.innerHTML = categories.map((cat) => `
+      <button type="button" class="pill-btn ${state.errorFilter === cat ? "active" : ""}" data-err-filter="${escapeHtml(cat)}">
+        ${escapeHtml(cat)} (${counts[cat] || 0})
+      </button>
+    `).join("");
+
+    const q = (state.errorSearch || "").trim().toLowerCase();
+    const list = state.errors.filter((item) => {
+      const catOk = state.errorFilter === "Tất cả" || item.category === state.errorFilter;
+      const searchOk =
+        !q ||
+        item.title.toLowerCase().includes(q) ||
+        item.detail.toLowerCase().includes(q) ||
+        (item.milestone || "").toLowerCase().includes(q);
+      return catOk && searchOk;
+    });
+
+    const listEl = document.getElementById("errorListContainer");
+    if (list.length === 0) {
+      listEl.innerHTML = `<div class="empty-state">Không tìm thấy ghi nhận lỗi nào khớp bộ lọc hiện tại.</div>`;
+      return;
+    }
+
+    const catTagClass = {
+      "Code": "tag-blue",
+      "Thống kê": "tag-purple",
+      "Dữ liệu": "tag-amber"
+    };
+
+    listEl.innerHTML = list.map((item) => `
+      <article class="error-card" data-category="${escapeHtml(item.category)}">
+        <div class="error-card-head">
+          <div>
+            <div class="error-card-title">${escapeHtml(item.title)}</div>
+            <div class="error-card-meta">
+              <span class="tag ${catTagClass[item.category] || "tag-teal"}">${escapeHtml(item.category)}</span>
+              ${item.milestone ? `<span class="tag tag-plain">${escapeHtml(item.milestone)}</span>` : ""}
+              <span>${escapeHtml(item.createdAt || "")}</span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm btn-danger" data-delete-err="${escapeHtml(item.id)}">Xóa</button>
+        </div>
+        <div class="error-card-body">${escapeHtml(item.detail)}</div>
+      </article>
+    `).join("");
+  }
+
+  // --- EXPORT / IMPORT JSON ---
+  function exportProgressJson() {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      app: "ML Milk Research Study Hub",
+      data: state
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const dateStr = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = `ml-milk-study-progress-${dateStr}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("Đã xuất tệp sao lưu tiến độ (.json)!");
+  }
+
+  function importProgressJson(file) {
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      try {
+        const parsed = JSON.parse(String(ev.target.result || "{}"));
+        const imported = parsed && parsed.data ? parsed.data : parsed;
+        if (!imported || typeof imported !== "object") {
+          throw new Error("Cấu trúc JSON không hợp lệ.");
+        }
+        const def = createDefaultState();
+        state = {
+          ...def,
+          ...imported,
+          checklist: { ...def.checklist, ...(imported.checklist || {}) },
+          quiz: {
+            ...def.quiz,
+            ...(imported.quiz || {}),
+            answers: { ...(imported.quiz && imported.quiz.answers ? imported.quiz.answers : {}) }
+          },
+          rubric: {
+            scores: { ...def.rubric.scores, ...(imported.rubric && imported.rubric.scores ? imported.rubric.scores : {}) },
+            notes: { ...def.rubric.notes, ...(imported.rubric && imported.rubric.notes ? imported.rubric.notes : {}) }
+          },
+          errors: Array.isArray(imported.errors) ? imported.errors : def.errors
+        };
+        saveState();
+        renderAll();
+        showToast("Đã nhập dữ liệu sao lưu thành công!");
+      } catch (err) {
+        console.error("Import JSON lỗi:", err);
+        showToast("Tệp JSON không hợp lệ, vui lòng kiểm tra lại!");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function smoothBehavior() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  }
+
+  // Sau khi đổi câu, kéo về đầu câu hỏi nếu nó đã trôi lên khỏi màn hình
+  function showQuestionTop() {
+    const stage = document.getElementById("quizStage");
+    if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: "start" });
+  }
+
+  // --- EVENT BINDING ---
+  function bindEvents() {
+    // Tabs
+    document.querySelector(".tabs-nav").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      setActiveTab(btn.dataset.tab);
+      window.scrollTo(0, 0);
+    });
+
+    // Menu cài đặt: đóng khi bấm ra ngoài, nhấn Esc hoặc chọn Xuất/Nhập
+    const settingsBtn = document.getElementById("btnSettings");
+    const settingsMenu = document.getElementById("settingsMenu");
+    const toggleSettings = (open) => {
+      settingsMenu.hidden = !open;
+      settingsBtn.setAttribute("aria-expanded", String(open));
+    };
+    settingsBtn.addEventListener("click", () => toggleSettings(settingsMenu.hidden));
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#settings") || e.target.closest("#btnExport, #btnImport")) toggleSettings(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || settingsMenu.hidden) return;
+      toggleSettings(false);
+      settingsBtn.focus();
+    });
+
+    // Theme
+    document.getElementById("btnTheme").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState(true);
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: "ML_HUB_THEME_CHANGED", theme: state.theme }, window.location.origin);
+      }
+    });
+
+    // Đồng bộ Dark/Light Mode hai chiều với Study Hub cha
+    window.addEventListener("message", (event) => {
+      if (event.origin !== window.location.origin) return;
+      if (event.data && event.data.type === "STUDY_HUB_THEME") {
+        const nextTheme = event.data.theme === "dark" ? "dark" : "light";
+        if (state.theme !== nextTheme) {
+          state.theme = nextTheme;
+          applyTheme();
+          saveState(true);
+        }
+      }
+    });
+
+    // Study Hub vừa nhận bài làm từ máy khác: đọc lại và vẽ lại, không ghi ngược
+    window.addEventListener("storage", (event) => {
+      if (event.key !== STORAGE_KEY || !event.newValue) return;
+      const view = { activeTab: state.activeTab, theme: state.theme, errorFilter: state.errorFilter, errorSearch: state.errorSearch };
+      const { currentIndex, topicFilter, showSummary } = state.quiz;
+      state = { ...loadState(), ...view };
+      Object.assign(state.quiz, { currentIndex, topicFilter, showSummary });
+      renderAll();
+    });
+
+    // Export / Import
+    document.getElementById("btnExport").addEventListener("click", exportProgressJson);
+    const fileInput = document.getElementById("importFileInput");
+    document.getElementById("btnImport").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) importProgressJson(file);
+      fileInput.value = "";
+    });
+
+    // Tab 1: Checklist
+    document.getElementById("milestonesContainer").addEventListener("change", (e) => {
+      const cb = e.target.closest("input[data-check-id]");
+      if (!cb) return;
+      state.checklist[cb.dataset.checkId] = cb.checked;
+      saveState();
+      renderRoadmap();
+      // Danh sách vừa vẽ lại: trả focus về đúng ô để dùng tiếp bằng bàn phím
+      document.querySelector(`input[data-check-id="${cb.dataset.checkId}"]`).focus({ preventScroll: true });
+    });
+
+    document.getElementById("milestonesContainer").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-toggle-item], button[data-toggle-milestone]");
+      if (!btn) return;
+      const { toggleItem, toggleMilestone } = btn.dataset;
+      const milestone = ROADMAP_DATA.find((m) => m.id === toggleMilestone);
+      const ids = milestone ? milestone.items.map((it) => it.id) : [toggleItem];
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      ids.forEach((id) => (open ? openDetails.add(id) : openDetails.delete(id)));
+      renderRoadmap();
+      const selector = milestone ? `[data-toggle-milestone="${toggleMilestone}"]` : `[data-toggle-item="${toggleItem}"]`;
+      document.querySelector(selector).focus({ preventScroll: true });
+    });
+
+    document.getElementById("milestoneStepper").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-jump]");
+      if (btn) document.getElementById(btn.dataset.jump).scrollIntoView({ behavior: smoothBehavior(), block: "start" });
+    });
+
+    // Tab 2: Quiz filters, navigation, answers
+    document.getElementById("quizTopicFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-quiz-topic]");
+      if (!btn) return;
+      state.quiz.topicFilter = btn.dataset.quizTopic;
+      openTerm = null;
+      state.quiz.currentIndex = 0;
+      saveState(true);
+      renderQuiz();
+    });
+
+    document.getElementById("quizNavGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-q-idx]");
+      if (!btn) return;
+      state.quiz.currentIndex = Number(btn.dataset.qIdx);
+      openTerm = null;
+      saveState(true);
+      renderQuiz();
+    });
+
+    document.getElementById("quizStage").addEventListener("click", (e) => {
+      const termBtn = e.target.closest("button[data-term]");
+      if (termBtn) {
+        const key = termBtn.dataset.term;
+        openTerm = openTerm === key ? null : key;
+        renderQuiz();
+        document.querySelector(`[data-term="${key}"]`).focus({ preventScroll: true });
+        return;
+      }
+      const optBtn = e.target.closest("button[data-opt-idx]");
+      if (optBtn) {
+        const qId = Number(optBtn.dataset.qId);
+        const optIdx = Number(optBtn.dataset.optIdx);
+        if (state.quiz.answers[qId] === undefined) {
+          state.quiz.answers[qId] = optIdx;
+          saveState();
+          renderQuiz();
+        }
+        return;
+      }
+      if (e.target.closest("#btnPrevQ")) {
+        state.quiz.currentIndex = Math.max(0, state.quiz.currentIndex - 1);
+        openTerm = null;
+        saveState(true);
+        renderQuiz();
+        showQuestionTop();
+      } else if (e.target.closest("#btnNextQ")) {
+        const maxIdx = getFilteredQuestions().length - 1;
+        state.quiz.currentIndex = Math.min(maxIdx, state.quiz.currentIndex + 1);
+        openTerm = null;
+        saveState(true);
+        renderQuiz();
+        showQuestionTop();
+      } else if (e.target.closest("#btnFinishQuiz")) {
+        state.quiz.showSummary = true;
+        saveState(true);
+        renderQuiz();
+        document.getElementById("quizSummaryMount").scrollIntoView({ behavior: smoothBehavior(), block: "nearest" });
+      }
+    });
+
+    document.getElementById("btnShowSummary").addEventListener("click", () => {
+      state.quiz.showSummary = !state.quiz.showSummary;
+      saveState(true);
+      renderQuiz();
+    });
+
+    document.getElementById("btnResetQuiz").addEventListener("click", () => {
+      state.quiz.answers = {};
+      state.quiz.currentIndex = 0;
+      state.quiz.showSummary = false;
+      saveState();
+      renderQuiz();
+      showToast("Đã đặt lại bài trắc nghiệm!");
+    });
+
+    // Tab 3: Rubric sliders & notes
+    document.getElementById("rubricSlidersContainer").addEventListener("input", (e) => {
+      const slider = e.target.closest("input[data-skill-id]");
+      if (slider) {
+        const skillId = slider.dataset.skillId;
+        const val = Number(slider.value);
+        state.rubric.scores[skillId] = val;
+        const skill = RUBRIC_DATA.find((s) => s.id === skillId);
+        const badge = document.getElementById(`badge-${skillId}`);
+        const desc = document.getElementById(`desc-${skillId}`);
+        if (badge) badge.textContent = `${val} / 5`;
+        if (desc && skill) desc.innerHTML = `<strong>Mức ${val}:</strong> ${escapeHtml(skill.levels[val])}`;
+        renderRadarChart();
+        saveState();
+        return;
+      }
+      const noteInput = e.target.closest("input[data-skill-note]");
+      if (noteInput) {
+        state.rubric.notes[noteInput.dataset.skillNote] = noteInput.value;
+        saveState(true);
+      }
+    });
+
+    // Tab 4: Error Log
+    document.getElementById("errorForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const titleEl = document.getElementById("errTitle");
+      const catEl = document.getElementById("errCategory");
+      const msEl = document.getElementById("errMilestone");
+      const detailEl = document.getElementById("errDetail");
+
+      const title = titleEl.value.trim();
+      const detail = detailEl.value.trim();
+      if (!title || !detail) return;
+
+      const now = new Date();
+      const stamp = `${String(now.getDate()).padStart(2, "0")}/${String(now.getMonth() + 1).padStart(2, "0")}/${now.getFullYear()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+      state.errors.unshift({
+        id: "err_" + Date.now(),
+        title,
+        category: catEl.value,
+        milestone: msEl.value,
+        detail,
+        createdAt: stamp
+      });
+
+      e.target.reset();
+      saveState();
+      renderErrorLog();
+      showToast("Đã thêm ghi nhận vào Nhật ký lỗi sai!");
+    });
+
+    document.getElementById("errorFilterPills").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-err-filter]");
+      if (!btn) return;
+      state.errorFilter = btn.dataset.errFilter;
+      saveState(true);
+      renderErrorLog();
+    });
+
+    document.getElementById("errorSearchInput").addEventListener("input", (e) => {
+      state.errorSearch = e.target.value;
+      renderErrorLog();
+    });
+
+    document.getElementById("errorListContainer").addEventListener("click", (e) => {
+      const delBtn = e.target.closest("button[data-delete-err]");
+      if (!delBtn) return;
+      const targetId = delBtn.dataset.deleteErr;
+      state.errors = state.errors.filter((item) => item.id !== targetId);
+      saveState();
+      renderErrorLog();
+      showToast("Đã xóa ghi nhận lỗi!");
+    });
+  }
+
+  function renderAll() {
+    applyTheme();
+    setActiveTab(state.activeTab || "roadmap");
+    renderRoadmap();
+    renderQuiz();
+    renderRubricSliders();
+    renderRadarChart();
+    document.getElementById("errorSearchInput").value = state.errorSearch || "";
+    renderErrorLog();
+    updateKPIs();
+  }
+
+  // Khởi chạy ứng dụng
+  bindEvents();
+  renderAll();
+})();
+</script>
+</body>
+</html>
