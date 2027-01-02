@@ -2708,6 +2708,16 @@ const DEFAULT_ERROR_LOGS = [
       }
     });
 
+    // Study Hub vừa nhận bài làm từ máy khác: đọc lại và vẽ lại, không ghi ngược
+    window.addEventListener("storage", (event) => {
+      if (event.key !== STORAGE_KEY || !event.newValue) return;
+      const view = { activeTab: state.activeTab, theme: state.theme, errorFilter: state.errorFilter, errorSearch: state.errorSearch };
+      const { currentIndex, topicFilter, showSummary } = state.quiz;
+      state = { ...loadState(), ...view };
+      Object.assign(state.quiz, { currentIndex, topicFilter, showSummary });
+      renderAll();
+    });
+
     // Export / Import
     document.getElementById("btnExport").addEventListener("click", exportProgressJson);
     const fileInput = document.getElementById("importFileInput");

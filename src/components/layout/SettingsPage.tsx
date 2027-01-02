@@ -1,6 +1,7 @@
 import { Moon } from 'lucide-react';
 import type { Theme } from '../../hooks/useTheme';
 import { AccentPicker } from './AccentPicker';
+import { SyncCard } from './SyncCard';
 import { HubPageLayout } from './HubPageLayout';
 
 interface SettingsPageProps {
@@ -31,6 +32,7 @@ export function SettingsPage({ theme, onToggleTheme, onBack }: SettingsPageProps
           </span>
         </button>
         <AccentPicker />
+        <SyncCard />
       </div>
     </HubPageLayout>
   );
